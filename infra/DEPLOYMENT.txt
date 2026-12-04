@@ -69,6 +69,12 @@ Production DB URI was filled on EC2; do not overwrite it with a local template.
 Keep existing encryption/signing secrets stable across releases.
 HOST=127.0.0.1, PORT=4000, NODE_ENV=production, TRUST_PROXY_CIDRS=loopback.
 CLIENT_URL and CORS_ORIGINS: https://app.meghvault.cloud.
+When deploying the session-aware landing CTA, keep CLIENT_URL pointing to the app
+and set CORS_ORIGINS=https://app.meghvault.cloud,https://meghvault.cloud on EC2.
+This environment update requires restarting meghvault-api; no backend rebuild.
+The operator applied the root origin addition and restarted the API on 2026-12-04.
+Public checks confirmed credentialed CORS for app/root and no CORS allowance for
+an untrusted origin. The landing CTA live signed-in check awaits root deployment.
 Secure cookies use SameSite=lax. Turnstile is required.
 Frontend VITE_API_BASE_URL: https://api.meghvault.cloud/api.
 Google/GitHub callback registrations use api.meghvault.cloud/api paths;
