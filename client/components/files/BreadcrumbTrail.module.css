@@ -1,0 +1,44 @@
+.breadcrumbs { position: relative; display: flex; min-width: 0; min-height: 34px; align-items: center; padding: 0 5px; }
+.list { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.item { position: relative; display: inline-flex; min-width: 0; flex: 0 1 auto; align-items: center; gap: 3px; }
+.currentItem { flex-shrink: 1; }
+.separator { width: 14px; height: 14px; flex: 0 0 14px; color: var(--mv-muted); opacity: .72; }
+.popoverAnchor { position: relative; display: inline-flex; min-width: 0; align-items: center; }
+.currentAnchor { flex-shrink: 1; }
+.crumbButton { display: inline-flex; min-width: 0; max-width: 100%; height: 32px; align-items: center; gap: 7px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--mv-muted); padding: 0 9px; font: inherit; font-size: 13px; font-weight: 560; cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease; }
+.crumbButton > svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.ancestorButton:hover, .overflowButton:hover, .open { border-color: var(--mv-glass-border); background: var(--mv-control-hover); color: var(--mv-ink); }
+.ancestorButton:hover > svg:first-child { color: var(--mv-blue); }
+.currentButton { border-color: color-mix(in srgb, var(--mv-glass-border) 85%, transparent); background: var(--mv-glass-surface); box-shadow: var(--mv-glass-shadow); color: var(--mv-ink); font-weight: 650; }
+.currentButton > svg:first-child { color: var(--mv-blue); }
+.currentButton:hover, .currentButton.open { border-color: var(--mv-accent-border); background: var(--mv-control-hover); color: var(--mv-ink); }
+.dropTarget, .dropTarget:hover, .dropTarget.open { border-color: var(--mv-accent-border); background: color-mix(in srgb, var(--mv-accent-base) 18%, var(--mv-glass-surface)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mv-accent-base) 22%, transparent), var(--mv-glass-shadow); color: var(--mv-blue); }
+.dropTarget > svg:first-child { color: var(--mv-blue); }
+.label { display: block; min-width: 0; max-width: min(19vw, 180px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chevron { width: 14px !important; height: 14px !important; color: var(--mv-muted); transition: transform 150ms ease, color 150ms ease; }
+.chevronOpen { transform: rotate(180deg); color: var(--mv-blue); }
+.overflowButton { width: 30px; justify-content: center; padding: 0; }
+.overflowButton > svg { width: 18px; height: 18px; }
+.popover { position: fixed; z-index: 1200; width: max-content; min-width: min(225px, calc(100vw - 24px)); max-width: min(310px, calc(100vw - 24px)); max-height: calc(100vh - 24px); box-sizing: border-box; overflow-y: auto; border: 1px solid var(--mv-glass-border); border-radius: 13px; background: var(--mv-glass-surface-raised); box-shadow: var(--mv-glass-shadow), 0 18px 42px #0005; -webkit-backdrop-filter: var(--mv-glass-blur); backdrop-filter: var(--mv-glass-blur); padding: 6px; animation: breadcrumbPopoverIn 130ms ease-out; }
+.popoverHeading { margin: 3px 8px 6px; border-bottom: 1px solid var(--mv-glass-border); color: var(--mv-muted); padding: 6px 2px 9px; font-size: 10px; font-weight: 720; letter-spacing: .075em; text-transform: uppercase; }
+.ancestorList { display: grid; max-height: min(260px, calc(100vh - 130px)); overflow-y: auto; }
+.menuHeader { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--mv-glass-border); padding: 7px 9px 9px; }
+.menuHeader strong { overflow: hidden; color: var(--mv-ink); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.menuHeader span { flex: 0 0 auto; color: var(--mv-muted); font-size: 10px; }
+.menuItem { display: flex; width: 100%; min-height: 36px; align-items: center; gap: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--mv-ink); padding: 8px 9px; text-align: left; font: inherit; font-size: 12px; cursor: pointer; }
+.menuItem > svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--mv-muted); }
+.menuItem > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menuItem:hover, .menuItem:focus-visible { outline: none; background: var(--mv-control-hover); color: var(--mv-blue); }
+.menuItem:hover > svg, .menuItem:focus-visible > svg { color: var(--mv-blue); }
+.menuDivider { height: 1px; margin: 5px 7px; background: var(--mv-glass-border); }
+
+@keyframes breadcrumbPopoverIn { from { opacity: 0; transform: translateY(-3px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 700px) {
+  .crumbButton { gap: 5px; padding-right: 7px; padding-left: 7px; font-size: 12px; }
+  .label { max-width: min(18vw, 125px); }
+}
+
+@media (max-width: 480px) { .label { max-width: min(16vw, 68px); } }
+
+@media (prefers-reduced-motion: reduce) { .crumbButton, .chevron { transition: none; } .popover { animation: none; } }

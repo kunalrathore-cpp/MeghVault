@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "meghvault-file-gateway",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "PRIVATE_FILES", "bucket_name": "meghvault" }],
+  // The app hostname carries the host-only session cookie.
+  // Activate only after syncing MEDIA_GATEWAY_SECRET to this Worker.
+  "routes": [
+    { "pattern": "https://app.meghvault.cloud/api/file/*", "zone_name": "meghvault.cloud" },
+    { "pattern": "https://app.meghvault.cloud/api/share/public/*", "zone_name": "meghvault.cloud" },
+    { "pattern": "https://app.meghvault.cloud/api/user/profile-image/*", "zone_name": "meghvault.cloud" }
+  ]
+}

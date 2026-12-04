@@ -1,0 +1,13 @@
+.actionError {
+  margin: 0 13px 12px;
+  border: 1px solid color-mix(in srgb, var(--mv-danger, #ef4960) 38%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mv-danger, #ef4960) 10%, var(--mv-glass-surface));
+  color: var(--mv-danger, #ef4960);
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+@container workspace (max-width: 1200px) {
+  .actionError { margin-inline: 0; }
+}

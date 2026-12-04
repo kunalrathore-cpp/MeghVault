@@ -1,0 +1,271 @@
+.card,
+.railCard,
+.detailsPopover {
+  --storage-warning: #d2a13c;
+  --storage-danger: #d75a66;
+}
+
+.card {
+  container: storage-meter / inline-size;
+  display: grid;
+  min-width: 0;
+  gap: 15px;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow);
+  color: var(--mv-ink);
+}
+
+.fullDetails,
+.compactDetails {
+  min-width: 0;
+}
+
+.fullDetails { display: grid; gap: 15px; }
+.compactDetails { display: none; }
+
+.header,
+.popoverHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mv-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.header strong,
+.popoverHeader span {
+  border: 1px solid color-mix(in srgb, var(--mv-accent) 24%, var(--mv-glass-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mv-accent) 10%, var(--mv-glass-surface));
+  color: var(--mv-accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+
+.header strong[data-level="warning"],
+.popoverHeader span[data-level="warning"] {
+  border-color: color-mix(in srgb, var(--storage-warning) 42%, var(--mv-glass-border));
+  background: color-mix(in srgb, var(--storage-warning) 13%, var(--mv-glass-surface));
+  color: var(--storage-warning);
+}
+
+.header strong[data-level="danger"],
+.popoverHeader span[data-level="danger"] {
+  border-color: color-mix(in srgb, var(--storage-danger) 42%, var(--mv-glass-border));
+  background: color-mix(in srgb, var(--storage-danger) 13%, var(--mv-glass-surface));
+  color: var(--storage-danger);
+}
+
+.track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--mv-accent-soft);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mv-accent);
+}
+
+.track span[data-level="warning"] { background: var(--storage-warning); }
+.track span[data-level="danger"] { background: var(--storage-danger); }
+
+.metrics,
+.popoverMetrics {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric,
+.popoverMetric,
+.compactMetric {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.metric + .metric,
+.popoverMetric + .popoverMetric,
+.compactMetric + .compactMetric {
+  border-inline-start: 1px solid var(--mv-glass-border);
+  padding-inline-start: 10px;
+}
+
+.metric strong,
+.popoverMetric strong,
+.compactMetric strong {
+  overflow: hidden;
+  color: var(--mv-ink);
+  font-size: clamp(12px, 0.85rem, 14px);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric:first-child strong,
+.popoverMetric:first-child strong {
+  font-size: clamp(14px, 0.95rem, 16px);
+}
+
+.metric span,
+.popoverMetric span,
+.compactMetric span {
+  color: var(--mv-muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.compactMetrics {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compactMetric strong { font-size: clamp(13px, 0.9rem, 15px); }
+
+.card small {
+  display: block;
+  color: var(--mv-danger, #ef4960);
+  font-size: 12px;
+}
+
+@container storage-meter (max-width: 220px) {
+  .fullDetails { display: none; }
+  .compactDetails { display: grid; gap: 12px; }
+}
+
+/* The rail uses a compact, keyboard-accessible ring. Its details are portalled
+   to the document so the sidebar's rounded overflow cannot clip the popover. */
+.railCard {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  place-items: center;
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ringButton {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--mv-glass-surface);
+  color: var(--mv-ink);
+  cursor: pointer;
+  box-shadow: var(--mv-glass-shadow);
+}
+
+.ringButton:focus-visible {
+  outline: 2px solid var(--mv-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ringButton:hover {
+    border-color: color-mix(in srgb, var(--mv-accent) 60%, var(--mv-glass-border));
+    background: color-mix(in srgb, var(--mv-accent) 9%, var(--mv-glass-surface));
+  }
+}
+
+.progressRing {
+  position: absolute;
+  inset: 2px;
+  width: 50px;
+  height: 50px;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringProgress {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ringTrack { stroke: var(--mv-accent-soft); }
+.ringProgress {
+  stroke: var(--mv-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 180ms ease, stroke 180ms ease;
+}
+.ringProgress[data-level="warning"] { stroke: var(--storage-warning); }
+.ringProgress[data-level="danger"] { stroke: var(--storage-danger); }
+
+.ringValue {
+  display: grid;
+  max-width: 38px;
+  justify-items: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ringValue strong {
+  max-width: 38px;
+  overflow: hidden;
+  color: var(--mv-ink);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ringValue small {
+  margin-top: 2px;
+  color: var(--mv-muted);
+  font-size: 8px;
+}
+
+.detailsPopover {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  gap: 13px;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 16px;
+  padding: 15px;
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow), 0 14px 38px rgba(0, 0, 0, 0.3);
+  color: var(--mv-ink);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+.popoverHeader { font-size: 14px; }
+.popoverHeader span { font-size: 11px; }
+.popoverMetrics { gap: 4px; }
+.popoverMetric { gap: 4px; }
+.popoverMetric + .popoverMetric { padding-inline-start: 7px; }
+.popoverMetric strong { font-size: 12px; }
+.popoverMetric:first-child strong { font-size: 13px; }
+.popoverMetric span { font-size: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ringProgress { transition: none; }
+}

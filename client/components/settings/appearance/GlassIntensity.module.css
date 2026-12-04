@@ -1,0 +1,246 @@
+.card {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(248, 252, 255, 0.58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(75, 119, 177, 0.055);
+  padding: 13px 15px 14px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionIcon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(229, 244, 255, 0.86);
+  border-radius: 10px;
+  background: var(--mv-accent-soft);
+  color: var(--mv-blue);
+}
+
+.sectionIcon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.15;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: #152441;
+  font-size: 14px;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sectionHeader p {
+  margin: 3px 0 0;
+  color: #70819f;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.control {
+  margin-top: 15px;
+}
+
+.valueRow,
+.scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #7184a3;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.valueRow {
+  justify-content: flex-end;
+}
+
+.valueRow output {
+  color: #1b2e50;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.range {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 5px 0 2px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mv-accent-base) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mv-accent-fill) 0 var(--intensity), var(--mv-accent-soft) var(--intensity) 100%);
+}
+
+.range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  appearance: none;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--mv-accent-fill), 0 2px 7px var(--mv-accent-glow);
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #dce8f5;
+}
+
+.range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mv-accent-fill);
+}
+
+.range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--mv-accent-fill), 0 2px 7px var(--mv-accent-glow);
+}
+
+.scale span:nth-child(2) {
+  transform: translateX(1px);
+}
+
+.preview {
+  position: relative;
+  display: grid;
+  min-height: 104px;
+  margin-top: 15px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mv-accent-base) 24%, transparent);
+  border-radius: var(--mv-radius-nested-card);
+  background:
+    radial-gradient(circle at 18% 64%, color-mix(in srgb, var(--mv-accent-base) 62%, #fff), transparent 27%),
+    radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--mv-accent-base) 48%, #fff), transparent 34%),
+    linear-gradient(120deg, color-mix(in srgb, var(--mv-accent-base) 20%, #edf5ff), #ecf5ff);
+  isolation: isolate;
+}
+
+.previewGlow {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  top: -17px;
+  right: 16%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mv-accent-base) 68%, #fff);
+}
+
+.previewStripe {
+  position: absolute;
+  width: 150%;
+  height: 32px;
+  left: -25%;
+  bottom: 12px;
+  transform: rotate(-14deg);
+  background: color-mix(in srgb, var(--mv-accent-base) 34%, transparent);
+}
+
+.previewPane {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(82%, 250px);
+  min-height: 70px;
+  padding: 10px 12px;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: var(--mv-radius-nested-card);
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+.previewSymbol {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mv-accent-base) 22%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--mv-accent-base) 14%, transparent);
+  color: var(--mv-accent);
+}
+
+.previewSymbol svg { width: 18px; height: 18px; }
+.previewCopy { display: grid; gap: 2px; min-width: 0; }
+.previewCopy strong { color: var(--mv-ink); font-size: 12px; line-height: 1.2; }
+.previewCopy small { color: var(--mv-muted); font-size: 10px; line-height: 1.3; }
+
+:global(html[data-theme="dark"]) .preview {
+  border-color: color-mix(in srgb, var(--mv-accent-base) 35%, transparent);
+  background:
+    radial-gradient(circle at 18% 64%, color-mix(in srgb, var(--mv-accent-base) 64%, #161922), transparent 29%),
+    radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--mv-accent-base) 45%, #151923), transparent 34%),
+    linear-gradient(120deg, #162139, #0b101a);
+}
+
+:global(html[data-theme="dark"]) .previewGlow {
+  background: color-mix(in srgb, var(--mv-accent-base) 68%, #151923);
+}
+
+:global(html[data-theme="dark"]) .previewSymbol {
+  border-color: color-mix(in srgb, var(--mv-accent-base) 28%, transparent);
+}
+
+:global(html[data-theme="dark"]) .card {
+  border-color: var(--mv-glass-border);
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+:global(html[data-theme="dark"]) .sectionHeader h2,
+:global(html[data-theme="dark"]) .valueRow output {
+  color: var(--mv-ink);
+}
+
+:global(html[data-theme="dark"]) .sectionHeader p,
+:global(html[data-theme="dark"]) .valueRow,
+:global(html[data-theme="dark"]) .scale {
+  color: var(--mv-muted);
+}
+
+:global(html[data-theme="dark"]) .range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--mv-accent-fill) 0 var(--intensity), rgba(255, 255, 255, 0.14) var(--intensity) 100%);
+}
+
+:global(html[data-theme="dark"]) .range::-moz-range-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+:global(html[data-theme="dark"]) .range::-moz-range-progress {
+  background: var(--mv-accent-fill);
+}

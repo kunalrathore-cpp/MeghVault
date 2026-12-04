@@ -1,0 +1,159 @@
+body {
+  margin: 0;
+}
+
+.mv-startup {
+  --startup-background: #f5f8fc;
+  --startup-ink: #0c1d43;
+  --startup-muted: #65738f;
+  --startup-accent: var(--mv-accent, #1388f5);
+  box-sizing: border-box;
+  display: grid;
+  min-block-size: min(70svh, 36rem);
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--startup-accent) 7%, transparent), transparent 55%),
+    var(--mv-background, var(--startup-background));
+  color: var(--mv-ink, var(--startup-ink));
+  font-family: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
+  text-align: center;
+}
+
+#root > .mv-startup {
+  min-block-size: 100svh;
+}
+
+.mv-startup__mark {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--startup-accent) 16%, transparent), transparent 70%);
+  animation: mv-startup-reveal 200ms ease-out;
+}
+
+.mv-startup__mark::before,
+.mv-startup__mark::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.mv-startup__mark::before {
+  inset: 9px;
+  border: 1px solid color-mix(in srgb, var(--startup-accent) 18%, transparent);
+}
+
+.mv-startup__mark::after {
+  border: 2px solid transparent;
+  border-top-color: var(--startup-accent);
+  border-right-color: color-mix(in srgb, var(--startup-accent) 25%, transparent);
+  transform: rotate(-35deg);
+}
+
+.mv-startup__mark img {
+  display: block;
+  width: 52px;
+  height: 52px;
+}
+
+.mv-startup strong {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.mv-startup__label {
+  color: var(--mv-muted, var(--startup-muted));
+  font-size: 14px;
+}
+
+.mv-startup__progress {
+  width: 128px;
+  height: 4px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--startup-accent) 14%, transparent);
+}
+
+.mv-startup__progress::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--startup-accent) 45%, transparent), var(--startup-accent));
+  content: "";
+}
+
+@keyframes mv-startup-progress {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+
+@keyframes mv-startup-orbit {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(325deg); }
+}
+
+@keyframes mv-startup-breathe {
+  0%, 100% { transform: translateY(1px) scale(1); }
+  50% { transform: translateY(-3px) scale(1.04); }
+}
+
+@keyframes mv-startup-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-theme="dark"] .mv-startup {
+  --startup-background: #080b12;
+  --startup-ink: #edf2fc;
+  --startup-muted: #a0acc2;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .mv-startup {
+    --startup-background: #080b12;
+    --startup-ink: #edf2fc;
+    --startup-muted: #a0acc2;
+    /* Before theme initialization, use the system palette even if app CSS loaded. */
+    --mv-background: var(--startup-background);
+    --mv-ink: var(--startup-ink);
+    --mv-muted: var(--startup-muted);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-startup__mark::after {
+    animation: mv-startup-orbit 2.4s linear infinite;
+  }
+
+  .mv-startup__mark img {
+    animation: mv-startup-breathe 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+  }
+
+  .mv-startup__progress::after {
+    width: 40%;
+    animation: mv-startup-progress 1.2s cubic-bezier(0.2, 0, 0, 1) infinite alternate;
+  }
+}
+
+@media (forced-colors: active) {
+  .mv-startup__mark::before,
+  .mv-startup__mark::after,
+  .mv-startup__progress {
+    border: 1px solid CanvasText;
+  }
+
+  .mv-startup__progress::after {
+    background: CanvasText;
+  }
+}

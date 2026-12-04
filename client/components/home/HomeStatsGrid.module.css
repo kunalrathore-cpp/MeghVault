@@ -1,0 +1,340 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 13px;
+  padding-inline: 13px;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  min-height: 99px;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.91), rgba(249, 252, 255, 0.78));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px rgba(64, 112, 173, 0.055);
+  padding: 15px 27px 15px 19px;
+}
+
+.iconTile {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  place-items: center;
+  border-radius: 15px;
+}
+
+.iconTile svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 2.2;
+}
+
+.cardContent {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.label,
+.value,
+.helperText {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label {
+  color: #657594;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.value {
+  margin-top: 4px;
+  color: #101d3b;
+  font-size: 23px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.helperText {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  color: #7484a1;
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+.trend {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  margin-right: 4px;
+  color: #15bf70;
+  font-weight: 800;
+}
+
+.barsVisual {
+  display: flex;
+  width: 45px;
+  height: 55px;
+  flex: 0 0 45px;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-top: 5px;
+}
+
+.barsVisual span {
+  display: block;
+  width: 5px;
+  min-height: 10px;
+  border-radius: 5px 5px 1px 1px;
+  background: currentColor;
+  opacity: 0.82;
+}
+
+.barsVisual.blueTone,
+.barsVisual.cyanTone,
+.barsVisual.violetTone,
+.barsVisual.pinkTone,
+.barsVisual.orangeTone {
+  background-color: transparent;
+}
+
+.ringVisual {
+  position: relative;
+  display: grid;
+  width: 61px;
+  height: 61px;
+  flex: 0 0 61px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, currentColor var(--progress), var(--mv-accent-soft) 0);
+}
+
+.ringVisual span {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 50%;
+  background: rgba(242, 250, 255, 0.94);
+}
+
+.ringVisual.blueTone {
+  background: conic-gradient(
+    from -90deg,
+    var(--mv-accent-hover) var(--progress),
+    var(--mv-accent-soft) 0
+  );
+}
+
+.blueTone {
+  color: var(--mv-chart-primary);
+  background-color: var(--mv-accent-soft);
+}
+
+.cyanTone {
+  color: var(--mv-chart-primary);
+  background-color: var(--mv-accent-soft);
+}
+
+.violetTone {
+  color: var(--mv-chart-primary);
+  background-color: var(--mv-accent-soft);
+}
+
+.pinkTone {
+  color: var(--mv-chart-primary);
+  background-color: var(--mv-accent-soft);
+}
+
+.orangeTone {
+  color: var(--mv-chart-primary);
+  background-color: var(--mv-accent-soft);
+}
+
+.ringVisual.orangeTone {
+  background: conic-gradient(from -90deg, currentColor var(--progress), var(--mv-accent-soft) 0);
+}
+
+@container workspace (max-width: 1200px) {
+  .grid {
+    gap: 13px;
+    padding-inline: 0;
+  }
+
+  .card {
+    min-height: 92px;
+    gap: 12px;
+    padding: 13px 16px;
+  }
+
+  .iconTile {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    border-radius: 13px;
+  }
+
+  .iconTile svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .barsVisual {
+    width: 38px;
+    height: 48px;
+    flex-basis: 38px;
+    gap: 3px;
+  }
+
+  .barsVisual span {
+    width: 4px;
+  }
+
+  .ringVisual {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+
+  .ringVisual span {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@container workspace (max-width: 1060px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container workspace (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:global(html[data-theme="dark"]) .card {
+  border-color: var(--mv-glass-border);
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+:global(html[data-theme="dark"]) :is(.label, .value, .helperText) {
+  color: var(--mv-muted);
+}
+
+:global(html[data-theme="dark"]) .value {
+  color: var(--mv-ink);
+}
+
+:global(html[data-theme="dark"]) .ringVisual span {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: #18181a;
+}
+
+:global(html[data-theme="dark"]) .ringVisual.blueTone {
+  background: conic-gradient(
+    from -90deg,
+    var(--mv-accent) var(--progress),
+    color-mix(in srgb, var(--mv-accent-base) 42%, #171719) 0
+  );
+}
+
+:global(html[data-theme="dark"]) .iconTile:is(.blueTone, .cyanTone, .violetTone, .pinkTone, .orangeTone) {
+  border: 1px solid color-mix(in srgb, currentColor 24%, #40536e);
+  background: color-mix(in srgb, currentColor 14%, #171719);
+}
+
+:global(html[data-theme="dark"]) .ringVisual.orangeTone {
+  background: conic-gradient(from -90deg, currentColor var(--progress), var(--mv-accent-soft) 0);
+}
+
+:global(html[data-accent-enabled="false"]) .iconTile.cyanTone {
+  color: #1ca9d7;
+}
+
+:global(html[data-accent-enabled="false"]) .iconTile.violetTone {
+  color: #8d43ed;
+}
+
+:global(html[data-accent-enabled="false"]) .iconTile.pinkTone {
+  color: #ee58bc;
+}
+
+:global(html[data-accent-enabled="false"]) .iconTile.orangeTone {
+  color: #f18a22;
+}
+
+:global(html[data-accent-enabled="false"]) .iconTile.blueTone {
+  color: var(--mv-blue);
+}
+
+:global(html:not([data-theme="dark"])[data-accent-enabled="false"]) .iconTile.blueTone {
+  background-color: rgba(226, 242, 255, 0.92);
+}
+
+:global(html:not([data-theme="dark"])[data-accent-enabled="false"]) .iconTile.cyanTone {
+  background-color: rgba(224, 247, 255, 0.82);
+}
+
+:global(html:not([data-theme="dark"])[data-accent-enabled="false"]) .iconTile.violetTone {
+  background-color: rgba(241, 232, 255, 0.9);
+}
+
+:global(html:not([data-theme="dark"])[data-accent-enabled="false"]) .iconTile.pinkTone {
+  background-color: rgba(255, 232, 249, 0.9);
+}
+
+:global(html:not([data-theme="dark"])[data-accent-enabled="false"]) .iconTile.orangeTone {
+  background-color: rgba(255, 239, 219, 0.92);
+}
+
+:global(html[data-accent-enabled="false"]) .barsVisual.blueTone {
+  color: var(--mv-blue);
+  background-color: transparent;
+}
+
+:global(html[data-accent-enabled="false"]) .barsVisual.cyanTone {
+  color: #1ca9d7;
+  background-color: transparent;
+}
+
+:global(html[data-accent-enabled="false"]) .barsVisual.violetTone {
+  color: #8d43ed;
+  background-color: transparent;
+}
+
+:global(html[data-accent-enabled="false"]) .barsVisual.pinkTone {
+  color: #ee58bc;
+  background-color: transparent;
+}
+
+:global(html[data-accent-enabled="false"]) .barsVisual.orangeTone {
+  color: #f18a22;
+  background-color: transparent;
+}
+
+:global(html[data-accent-enabled="false"]) .ringVisual.orangeTone {
+  background: conic-gradient(from -90deg, currentColor var(--progress), rgba(255, 205, 143, 0.52) 0);
+}
+
+:global(html[data-theme="dark"][data-accent-enabled="false"]) .ringVisual.orangeTone {
+  background: conic-gradient(from -90deg, currentColor var(--progress), rgba(229, 162, 81, 0.18) 0);
+}
+

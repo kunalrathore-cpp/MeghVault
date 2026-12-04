@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Manage your files securely with MeghVault." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="/styles/startup.css" />
+    <link rel="icon" href="/icons/meghvault-logo.svg" />
+    <link rel="apple-touch-icon" href="/icons/meghvault-logo.svg" />
+    <title>MeghVault</title>
+  </head>
+  <body>
+    <div id="root">
+      <div class="mv-startup" role="status" aria-live="polite">
+        <span class="mv-startup__mark" aria-hidden="true">
+          <img src="/icons/meghvault-logo.svg" width="52" height="52" alt="" />
+        </span>
+        <strong>MeghVault</strong>
+        <span class="mv-startup__label">Loading…</span>
+        <span class="mv-startup__progress" aria-hidden="true"></span>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use MeghVault.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

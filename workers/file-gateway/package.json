@@ -1,0 +1,12 @@
+{
+  "name": "meghvault-file-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "wrangler deploy --dry-run --outdir ../../tmp/file-gateway-bundle",
+    "deploy": "wrangler deploy",
+    "secret:sync": "node sync-secret.mjs"
+  },
+  "devDependencies": { "wrangler": "4.170.0" },
+  "overrides": { "ws": "^8.23.0" }
+}

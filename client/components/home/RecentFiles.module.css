@@ -1,0 +1,49 @@
+.section {
+  margin-top: 12px;
+  padding-inline: 13px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: #101d3b;
+  font-size: 18px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--mv-blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.viewAllLink svg { width: 16px; height: 16px; stroke-width: 2.4; }
+
+.emptyState {
+  margin: 0;
+  border: 1px dashed var(--mv-glass-border);
+  border-radius: 16px;
+  color: var(--mv-muted);
+  background: var(--mv-glass-surface);
+  padding: 22px 18px;
+  font-size: 14px;
+}
+
+.emptyState p { margin: 0; }
+.emptyState button { margin-top: 12px; border: 1px solid var(--mv-glass-border); border-radius: 9px; background: var(--mv-control-surface); color: var(--mv-ink); padding: 8px 12px; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+
+@container workspace (max-width: 1200px) { .section { padding-inline: 0; } }
+:global(html[data-theme="dark"]) .sectionHeader h2 { color: var(--mv-ink); }

@@ -1,0 +1,153 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  margin: auto;
+  padding: 0;
+  width: min(100%, 530px);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  color: var(--mv-ink);
+  outline: none;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 17px;
+  background: var(--mv-glass-surface-raised);
+  box-shadow: var(--mv-glass-shadow), 0 24px 80px rgba(0, 0, 0, .48);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+.dialog::backdrop { background: rgba(2, 6, 14, .72); backdrop-filter: blur(9px); }
+.dialog[data-danger="true"] { border-color: rgba(234, 82, 101, .42); }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--mv-glass-border);
+  padding: 18px 20px;
+}
+
+.header h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
+
+.closeButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 9px;
+  background: var(--mv-glass-surface);
+  color: var(--mv-muted);
+  cursor: pointer;
+}
+.closeButton svg { width: 17px; height: 17px; }
+
+.body { padding: 18px 20px 20px; }
+.description { margin: 0 0 16px; color: var(--mv-muted); font-size: 13px; line-height: 1.55; }
+.description strong { color: var(--mv-ink); }
+
+.field { display: grid; gap: 7px; color: var(--mv-ink); font-size: 12px; font-weight: 750; }
+.field input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 10px;
+  background: var(--mv-glass-surface);
+  color: var(--mv-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 12px;
+}
+.field input:focus-visible { border-color: var(--mv-accent); outline: 2px solid color-mix(in srgb, var(--mv-accent-base) 36%, transparent); outline-offset: 1px; }
+
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(234, 82, 101, .28);
+  border-radius: 11px;
+  background: rgba(168, 40, 59, .12);
+  color: #f18895;
+  padding: 12px;
+}
+.warning svg { width: 19px; height: 19px; flex: 0 0 19px; }
+.warning p { margin: 0; color: var(--mv-muted); font-size: 12px; line-height: 1.5; }
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0 0;
+  color: #ff7180;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.error svg { width: 15px; height: 15px; flex: 0 0 15px; }
+
+.inlineLink {
+  display: block;
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--mv-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 0;
+}
+.inlineLink:disabled { cursor: wait; opacity: .6; }
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+  border-top: 1px solid var(--mv-glass-border);
+  padding-top: 15px;
+}
+
+.secondaryButton,
+.primaryButton,
+.dangerButton {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 9px;
+  background: var(--mv-glass-surface);
+  color: var(--mv-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 760;
+  padding: 0 13px;
+}
+
+.primaryButton { border-color: var(--mv-accent-border); background: var(--mv-accent-soft); color: var(--mv-accent); }
+.dangerButton { border-color: rgba(234, 82, 101, .52); background: rgba(192, 45, 65, .14); color: #ff7e8b; }
+.secondaryButton:disabled,
+.primaryButton:disabled,
+.dangerButton:disabled { cursor: wait; opacity: .6; }
+.primaryButton svg,
+.dangerButton svg { width: 15px; height: 15px; }
+.spinner { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+:global(html[data-theme="light"]) .dialog { background: rgba(248, 250, 254, .96); color: #18243a; }
+:global(html[data-theme="light"]) .field input { background: rgba(255,255,255,.82); color: #18243a; }
+:global(html[data-theme="light"]) .warning p { color: #5c687a; }
+
+@media (max-width: 540px) {
+  .dialog { inset: auto 0 10px; max-height: 90vh; border-radius: 16px; }
+  .header { padding: 15px 16px; }
+  .body { padding: 15px 16px 16px; }
+  .actions > button { flex: 1 1 auto; }
+}

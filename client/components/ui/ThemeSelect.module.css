@@ -1,0 +1,74 @@
+.root { position: relative; min-width: 112px; }
+.root:focus-within { z-index: 20; }
+.trigger { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid #dae7fa; border-radius: 10px; background: var(--mv-control-surface); color: var(--mv-control-text); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; padding: 9px 12px; white-space: nowrap; transition: border-color 150ms, background 150ms; }
+.open { border-color: var(--mv-accent-border); background: #f8fbff; color: var(--mv-blue); }
+@media (hover: hover) {
+.trigger:hover { border-color: var(--mv-accent-border); background: #f8fbff; color: var(--mv-blue); } }
+.trigger svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform 150ms; }
+.open svg { transform: rotate(180deg); }
+.menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; display: grid; min-width: 100%; gap: 2px; border: 1px solid rgba(199,219,244,.96); border-radius: 12px; background: rgba(255,255,255,.98); box-shadow: 0 12px 28px #30588f2e, 0 2px 6px #30588f14; padding: 5px; }
+.option { display: flex; min-height: 34px; align-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--mv-control-text); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; padding: 8px 10px; text-align: left; white-space: nowrap; }
+.option:focus-visible { outline: none; background: var(--mv-accent-soft); color: var(--mv-blue); }
+@media (hover: hover) {
+.option:hover { outline: none; background: var(--mv-accent-soft); color: var(--mv-blue); } }
+.selected, .selected:focus-visible { background: linear-gradient(135deg, var(--mv-accent-fill), var(--mv-accent-hover)); color: var(--mv-accent-on); }
+@media (hover: hover) {
+.selected:hover { background: linear-gradient(135deg, var(--mv-accent-fill), var(--mv-accent-hover)); color: var(--mv-accent-on); } }
+.selected:focus-visible { outline: 2px solid var(--mv-accent-border); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .trigger, .trigger svg { transition: none; } }
+
+:global(html[data-theme="dark"]) .trigger {
+  border-color: var(--mv-border);
+  background: var(--mv-field);
+  color: var(--mv-ink);
+}
+
+:global(html[data-theme="dark"]) .open {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--mv-blue);
+}
+
+@media (hover: hover) {
+
+:global(html[data-theme="dark"]) .trigger:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--mv-blue);
+} }
+
+:global(html[data-theme="dark"]) .menu {
+  border-color: var(--mv-glass-border);
+  background: var(--mv-glass-surface-raised);
+  box-shadow: var(--mv-glass-shadow);
+  -webkit-backdrop-filter: var(--mv-glass-blur);
+  backdrop-filter: var(--mv-glass-blur);
+}
+
+:global(html[data-theme="dark"]) .option {
+  color: var(--mv-control-text);
+}
+
+:global(html[data-theme="dark"]) .option:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mv-blue);
+}
+
+@media (hover: hover) {
+
+:global(html[data-theme="dark"]) .option:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mv-blue);
+} }
+
+:global(html[data-theme="dark"]) .selected, :global(html[data-theme="dark"]) .selected:focus-visible {
+  background: linear-gradient(135deg, var(--mv-accent-fill), var(--mv-accent-hover));
+  color: var(--mv-accent-on);
+}
+
+@media (hover: hover) {
+
+:global(html[data-theme="dark"]) .selected:hover {
+  background: linear-gradient(135deg, var(--mv-accent-fill), var(--mv-accent-hover));
+  color: var(--mv-accent-on);
+} }

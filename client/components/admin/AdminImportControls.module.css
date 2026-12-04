@@ -1,0 +1,39 @@
+.card { min-width: 0; padding: clamp(16px, 1.7vw, 20px); border: 1px solid var(--mv-glass-border); border-radius: var(--mv-radius-card); background: var(--mv-glass-surface); box-shadow: var(--mv-glass-shadow); color: var(--mv-ink); }
+.header { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.header h2 { margin: 0; font-size: 16px; }
+.header p, .footer p { margin: 5px 0 0; color: var(--mv-muted); font-size: 12px; line-height: 1.5; }
+.icon { display: grid; place-items: center; padding: 12px; border-radius: 12px; background: var(--mv-accent-soft); color: var(--mv-accent); }
+.icon svg { width: 22px; height: 22px; }
+.form { display: grid; gap: 16px; }
+.master, .provider { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--mv-glass-border); border-radius: var(--mv-radius-nested-card); padding: 12px 14px; background: var(--mv-glass-surface-raised); cursor: pointer; }
+.master div, .provider div { display: grid; gap: 4px; min-width: 0; }
+.master strong, .provider strong { font-size: 14px; }
+.master span, .provider span, .provider small, .message small, .message label span { color: var(--mv-muted); font-size: 12px; line-height: 1.5; }
+.master input, .provider input { appearance: none; flex: 0 0 auto; position: relative; width: 42px; height: 24px; margin: 0; border: 1px solid var(--mv-glass-border); border-radius: 99px; background: color-mix(in srgb, var(--mv-muted) 45%, var(--mv-glass-surface-raised)); cursor: pointer; }
+.master input::before, .provider input::before { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: white; }
+.master input:checked, .provider input:checked { background: var(--mv-accent); }
+.master input:checked::before, .provider input:checked::before { inset-inline-start: 21px; }
+.providers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.providerGroup { display: grid; gap: 8px; }
+.provider[data-locked] { cursor: not-allowed; }
+.provider[data-locked] > div { opacity: .7; }
+.provider small { width: fit-content; font-size: 11px; font-weight: 650; }
+.provider small[data-enabled] { color: var(--mv-accent); }
+.hint { margin: 0; color: var(--mv-muted); font-size: 12px; line-height: 1.5; }
+.message { display: grid; width: min(100%, 620px); gap: 8px; }
+.message label { font-size: 13px; font-weight: 650; }
+.message textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; max-height: 140px; padding: 11px 12px; border: 1px solid var(--mv-glass-border); border-radius: 10px; background: var(--mv-glass-surface-raised); color: var(--mv-ink); font: inherit; font-size: 13px; line-height: 1.5; resize: vertical; }
+.messageHelp { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.messageHelp small:last-child { font-variant-numeric: tabular-nums; }
+.footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer > div:first-child { flex: 1 1 240px; }
+.footer p { margin: 0; }
+.footer .savedState { margin-top: 3px; font-size: 11px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.save, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--mv-accent-border); border-radius: 10px; padding: 10px 16px; background: var(--mv-accent-soft); color: var(--mv-accent); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.save svg { width: 16px; height: 16px; }
+.secondary { background: var(--mv-glass-surface-raised); color: var(--mv-muted); border-color: var(--mv-glass-border); }
+.card :is(button, input, textarea):focus-visible { outline: 2px solid var(--mv-accent); outline-offset: 3px; }
+.card :disabled { opacity: .55; cursor: not-allowed; }
+.notice { margin: 0; padding: 12px; background: var(--mv-accent-soft); border-radius: 10px; font-size: 13px; line-height: 1.5; }
+.error { margin: 0; color: var(--mv-danger, #d75a66); font-size: 13px; }

@@ -1,0 +1,9 @@
+.logo { position: relative; z-index: 1; display: inline-flex; width: fit-content; align-items: center; gap: 12px; color: var(--mv-ink); font-size: 22px; font-weight: 760; letter-spacing: -0.04em; text-decoration: none; }
+.mark { display: block; width: 36px; height: 36px; filter: drop-shadow(0 7px 7px rgba(23, 105, 245, 0.16)); }
+.name { white-space: nowrap; }
+.compact .name { display: none; }
+
+@media (max-width: 520px) {
+  .logo { font-size: 20px; }
+  .mark { width: 33px; height: 33px; }
+}

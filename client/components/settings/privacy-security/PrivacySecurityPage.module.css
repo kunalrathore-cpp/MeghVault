@@ -1,0 +1,492 @@
+.page {
+  display: grid;
+  min-width: 0;
+  grid-column: 1 / -1;
+  gap: 12px;
+}
+
+.securityCard {
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 22px);
+  border: 1px solid var(--mv-glass-border);
+  border-radius: var(--mv-radius-card);
+  background: var(--mv-glass-surface);
+  box-shadow: var(--mv-glass-shadow);
+}
+
+.sectionHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mv-glass-border) 68%, transparent);
+}
+
+.sectionIcon,
+.methodIcon,
+.deviceIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--mv-glass-border);
+  border-radius: 12px;
+  background: var(--mv-glass-surface-raised);
+  color: var(--mv-accent);
+}
+
+.sectionIcon {
+  width: 44px;
+  height: 44px;
+}
+
+.sectionIcon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+.sectionTitle {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sectionTitle h2 {
+  margin: 0;
+  color: var(--mv-ink);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sectionTitle p {
+  margin: 5px 0 0;
+  color: var(--mv-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sessionCount,
+.currentBadge {
+  display: inline-flex;
+  min-height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--mv-accent-border);
+  border-radius: 999px;
+  background: var(--mv-accent-soft);
+  color: var(--mv-accent);
+  font-size: 11px;
+  font-weight: 740;
+  padding: 0 11px;
+  white-space: nowrap;
+}
+
+.sessionToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 0 2px;
+}
+
+.sessionToolbar p {
+  margin: 0;
+  color: var(--mv-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sessionList {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessionItem {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--mv-glass-border) 76%, transparent);
+  border-radius: var(--mv-radius-nested-card);
+  background: color-mix(in srgb, var(--mv-glass-surface-raised) 54%, transparent);
+  padding: 13px 14px 12px;
+}
+
+.sessionMain {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.deviceIcon {
+  width: 42px;
+  height: 42px;
+  border-color: var(--mv-accent-border);
+  border-radius: 11px;
+  background: var(--mv-accent-soft);
+}
+
+.deviceIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sessionHeading {
+  min-width: 0;
+}
+
+.deviceTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deviceTitle h3 {
+  margin: 0;
+  color: var(--mv-ink);
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.currentBadge {
+  min-height: 23px;
+  font-size: 10px;
+  padding: 0 8px;
+}
+
+.currentBadge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.sessionHeading > p {
+  margin: 4px 0 0;
+  color: var(--mv-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.actionButton,
+.revokeButton,
+.dangerAction,
+.retryButton {
+  display: inline-flex;
+  min-height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--mv-accent-border);
+  border-radius: 10px;
+  background: var(--mv-accent-soft);
+  color: var(--mv-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 720;
+  padding: 0 13px;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.revokeButton,
+.dangerAction {
+  border-color: color-mix(in srgb, var(--mv-danger) 43%, transparent);
+  background: color-mix(in srgb, var(--mv-danger) 9%, var(--mv-glass-surface));
+  color: var(--mv-danger);
+}
+
+.dangerAction svg,
+.retryButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.actionButton:focus-visible,
+.revokeButton:focus-visible,
+.dangerAction:focus-visible,
+.retryButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mv-accent-base) 36%, transparent);
+  outline-offset: 2px;
+}
+
+.revokeButton:focus-visible,
+.dangerAction:focus-visible {
+  outline-color: color-mix(in srgb, var(--mv-danger) 38%, transparent);
+}
+
+@media (hover: hover) {
+  .actionButton:hover,
+  .retryButton:hover {
+    border-color: var(--mv-accent);
+    background: color-mix(in srgb, var(--mv-accent-base) 16%, var(--mv-glass-surface));
+    transform: translateY(-1px);
+  }
+
+  .revokeButton:hover,
+  .dangerAction:hover {
+    border-color: color-mix(in srgb, var(--mv-danger) 68%, transparent);
+    background: color-mix(in srgb, var(--mv-danger) 16%, var(--mv-glass-surface));
+    transform: translateY(-1px);
+  }
+}
+
+.sessionDetails {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 13px 0 0 56px;
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--mv-glass-border) 56%, transparent);
+}
+
+.sessionDetails > div {
+  min-width: 0;
+}
+
+.sessionDetails dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mv-muted);
+  font-size: 10px;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.sessionDetails dt svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.sessionDetails dd {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+  color: var(--mv-ink);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.privacyNote {
+  margin: 12px 0 0;
+  color: var(--mv-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.sessionState,
+.sessionError {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  border: 1px dashed color-mix(in srgb, var(--mv-glass-border) 80%, transparent);
+  border-radius: var(--mv-radius-nested-card);
+  color: var(--mv-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.sessionError {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--mv-danger) 28%, transparent);
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.sessionError > svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--mv-danger);
+}
+
+.sessionError p {
+  flex: 1 1 220px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.retryButton {
+  min-height: 32px;
+  padding: 0 10px;
+}
+
+.loadingDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mv-accent);
+}
+
+.methodList {
+  overflow: hidden;
+  margin-top: 15px;
+  border: 1px solid color-mix(in srgb, var(--mv-glass-border) 72%, transparent);
+  border-radius: var(--mv-radius-nested-card);
+  background: color-mix(in srgb, var(--mv-glass-surface-raised) 55%, transparent);
+}
+
+.methodRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 74px;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mv-glass-border) 58%, transparent);
+  padding: 11px 14px;
+}
+
+.methodRow:last-child {
+  border-bottom: 0;
+}
+
+.methodIcon {
+  width: 42px;
+  height: 42px;
+  border-color: color-mix(in srgb, var(--mv-glass-border) 75%, transparent);
+  border-radius: 11px;
+}
+
+.methodIcon svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
+}
+
+.methodIcon :global(svg) {
+  max-width: 22px;
+  max-height: 22px;
+}
+
+.emailMethod { color: var(--mv-accent); }
+.googleMethod { color: #4285f4; }
+.githubMethod { color: var(--mv-ink); }
+
+.methodCopy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.methodCopy strong {
+  overflow: hidden;
+  color: var(--mv-ink);
+  font-size: 13px;
+  font-weight: 720;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.methodCopy p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--mv-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.methodActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.connectedBadge {
+  display: inline-flex;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, #18bf88 34%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #18bf88 10%, var(--mv-glass-surface));
+  color: #38d5a0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 11px;
+  white-space: nowrap;
+}
+
+.connectedBadge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.notConnected {
+  border-color: var(--mv-glass-border);
+  background: var(--mv-glass-surface-raised);
+  color: var(--mv-muted);
+}
+
+@container workspace (max-width: 760px) {
+  .sessionToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sessionDetails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .methodRow {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+
+  .methodActions,
+  .methodRow > .connectedBadge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .methodActions { justify-content: flex-start; }
+}
+
+@container workspace (max-width: 480px) {
+  .securityCard { padding: 14px; }
+  .sectionHeader { align-items: flex-start; gap: 10px; }
+  .sectionIcon { width: 40px; height: 40px; }
+  .sectionTitle h2 { font-size: 15px; }
+  .sessionCount { margin-left: auto; }
+  .sessionMain { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
+  .deviceIcon { width: 38px; height: 38px; }
+  .sessionMain > button { grid-column: 2; justify-self: start; }
+  .sessionDetails { margin-left: 0; }
+  .sessionDetails dd { font-size: 10px; }
+  .sessionToolbar > button { width: 100%; }
+  .methodRow { padding: 10px; }
+  .methodCopy p { white-space: normal; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actionButton,
+  .revokeButton,
+  .dangerAction,
+  .retryButton { transition: none; }
+}
