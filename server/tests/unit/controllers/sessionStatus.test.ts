@@ -25,17 +25,36 @@ test("session probe checks live sessions and roles without requiring storage/pro
   const cookie = "sid=" + encodeURIComponent("s:" + sign(Buffer.from(id).toString("base64url"), process.env.MY_SECERT_KEY));
   try {
     assert.equal((await fetch(url)).status, 401);
+    const publicUrl = url.replace(/session$/, "session-status");
+    const guest = await fetch(publicUrl);
+    assert.equal(guest.status, 200);
+    assert.equal(guest.headers.get("cache-control"), "private, no-store");
+    assert.deepEqual(await guest.json(), { role: null });
+    const invalid = await fetch(publicUrl, { headers: { cookie: "sid=invalid" } });
+    assert.equal(invalid.status, 200);
+    assert.deepEqual(await invalid.json(), { role: null });
     for (role of ["User", "Admin", "User"]) {
       const response = await fetch(url, { headers: { cookie } });
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("cache-control"), "private, no-store");
       assert.deepEqual(await response.json(), { role });
+      const publicResponse = await fetch(publicUrl, { headers: { cookie } });
+      assert.equal(publicResponse.status, 200);
+      assert.equal(publicResponse.headers.get("cache-control"), "private, no-store");
+      assert.deepEqual(await publicResponse.json(), { role });
     }
     assert.equal((await fetch(url, { method: "HEAD", headers: { cookie } })).status, 200);
     active = false;
     assert.equal((await fetch(url, { headers: { cookie } })).status, 401);
+    const revoked = await fetch(publicUrl, { headers: { cookie } });
+    assert.equal(revoked.status, 200);
+    assert.deepEqual(await revoked.json(), { role: null });
     active = true; expired = true;
     assert.equal((await fetch(url, { headers: { cookie } })).status, 401);
+    const stale = await fetch(publicUrl, { headers: { cookie } });
+    assert.equal(stale.status, 200);
+    assert.deepEqual(await stale.json(), { role: null });
+    assert.ok(stale.headers.get("set-cookie")?.includes("sid="));
   } finally {
     Session.findById = original.session; User.findById = original.user;
     Session.updateOne = original.touch; Session.deleteOne = original.remove;

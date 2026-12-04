@@ -16,7 +16,7 @@ import { getSubscription } from "../controller/subscription.controller.js";
 import { requireAllowedNewEmail } from "../middlewares/emailPolicy.middleware.js";
 import User from "../models/user.model.js";
 import { deliverMedia } from "../services/mediaDelivery.service.js";
-import checkAuth from "../middlewares/auth.middleware.js";
+import checkAuth, { checkOptionalAuth } from "../middlewares/auth.middleware.js";
 import {
   getSessionStatus,
   getUserProfile,
@@ -36,6 +36,7 @@ import { validate } from "../middlewares/validate.middleware.js";
 import { updateProfileValidator, requestOwnershipTransferValidator, confirmOwnershipTransferValidator, requestDeleteAccountOtpValidator, confirmDeleteAccountValidator, requestChangeEmailOldOtpValidator, verifyChangeEmailOldOtpValidator, resendChangeEmailNewOtpValidator, confirmChangeEmailNewOtpValidator } from "../validators/user.validator.js";
 
 const router = express.Router();
+router.get("/session-status", checkOptionalAuth, mutationProtection, getSessionStatus);
 router.get("/session", checkAuth, mutationProtection, getSessionStatus);
 router.get("/subscription", checkAuth, mutationProtection, getSubscription);
 router.get("/sessions", checkAuth, mutationProtection, listUserSessions);

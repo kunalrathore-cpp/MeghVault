@@ -121,6 +121,14 @@ PENDING / LIMITS OF VERIFICATION
   instructed, but confirmation of the corrected live header is still pending.
 - Profile-photo CSP fix passed local tests; an explicit live upload confirmation
   after that fix has not been recorded.
-- Landing page for the root domain is not implemented.
+- Landing is live at https://meghvault.cloud via E1MYPHXJ6M264Y
+  (d1gtpv4fhhqmyn.cloudfront.net), private S3 meghvault-landing-prod-170250922379.
+  Cloudflare apex CNAME is DNS only; app/API/validation/email records retained.
+  Root HTTPS and corrected font/woff2 response verified 2026-12-04.
+  Audit fix pending deployment (2026-12-05): backend /api/user/session-status
+  returns 200 {role:null} for guests, private/no-store; authenticated responses
+  expose role only. Protected /api/user/session still returns 401 for guests.
+  Deploy backend first, then landing index.html, scripts/modules/auth-cta.js,
+  robots.txt, sitemap.xml, llms.txt and invalidate those five landing paths.
 - workers/file-gateway/wrangler.jsonc retains an older app-domain API route;
   do not deploy it unchanged for the separate API-domain architecture.
