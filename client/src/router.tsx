@@ -3,12 +3,12 @@ import {
   createBrowserRouter,
   Outlet,
   useMatches,
-  useRouteError,
-  useRevalidator,
   Link,
 } from "react-router-dom";
 import { Loading } from "./Loading";
 import { workspaceRoute } from "./workspace-routes";
+import { RouteFailure } from "./RouteFailure";
+import { RouteStatus } from "./RouteStatus";
 const Auth = lazy(() => import("./routes/auth"));
 const PublicShare = lazy(() =>
   import("../components/shared/PublicSharedPage").then((m) => ({
@@ -30,24 +30,9 @@ function Frame() {
 }
 export function NotFound() {
   return (
-    <main>
-      <h1>Page not found</h1>
-      <Link to="/">Return to workspace</Link>
-    </main>
-  );
-}
-function Failure() {
-  const error = useRouteError();
-  const revalidator = useRevalidator();
-  return (
-    <main role="alert">
-      <h1>Unable to open this page</h1>
-      <p>{error instanceof Error ? error.message : "Please try again."}</p>
-      <button onClick={() => void revalidator.revalidate()}>Try again</button>
-      <p>
-        <Link to="/auth">Sign in</Link>
-      </p>
-    </main>
+    <RouteStatus title="This page isn't here" description="The link may have changed, or the address may be incorrect.">
+      <Link to="/directory">Return to workspace</Link>
+    </RouteStatus>
   );
 }
 
@@ -55,7 +40,7 @@ export const router = createBrowserRouter([
   {
     element: <Frame />,
     hydrateFallbackElement: <Loading />,
-    errorElement: <Failure />,
+    errorElement: <RouteFailure />,
     children: [
       {
         path: "auth",

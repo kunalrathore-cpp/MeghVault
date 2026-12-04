@@ -43,11 +43,14 @@ async function request(path: string, method: string, payload?: JsonRecord): Prom
 
 export async function updateAccountProfile(payload: {
   name?: string;
-  profile?: string | null;
+  profile?: Blob | null;
 }): Promise<ProfileUpdateResponse> {
   let response: unknown;
-  if (payload.profile?.startsWith("data:image/")) {
-    const image = await (await fetch(payload.profile)).blob();
+  if (payload.profile instanceof Blob) {
+    const image = payload.profile;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(image.type))
+      throw new Error("Choose a PNG, JPEG, or WebP image.");
+    if (!image.size) throw new Error("This image could not be processed.");
     if (image.size > 1024 * 1024) throw new Error("Profile images must be 1 MB or smaller.");
     response = await directUpload(image, "profile." + (image.type.split("/")[1] || "png"), null, "profile");
   } else response = await request("/user/profile", "PATCH", payload);

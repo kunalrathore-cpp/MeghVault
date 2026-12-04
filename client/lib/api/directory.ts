@@ -49,6 +49,13 @@ export type DirectoryBreadcrumb = z.infer<typeof breadcrumbSchema>;
 
 const fallbackSource = "meghvault" as const;
 
+export class DirectoryLoadError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+    this.name = "DirectoryLoadError";
+  }
+}
+
 function asFileSource(source: z.infer<typeof sourceSchema> | null | undefined): FileSource {
   return source ?? fallbackSource;
 }
@@ -89,7 +96,7 @@ export async function getDirectoryListing(directoryId: string | null, signal?: A
   const apiBaseUrl = getApiBaseUrl();
   if (!apiBaseUrl) throw new Error("The file service is not configured.");
   if (directoryId && !/^[a-f\d]{24}$/i.test(directoryId)) {
-    throw new Error("That folder link is not valid.");
+    throw new DirectoryLoadError(404, "That folder link is not valid.");
   }
 
   const path = directoryId
@@ -105,7 +112,7 @@ export async function getDirectoryListing(directoryId: string | null, signal?: A
 
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(apiErrorMessageFromPayload(
+    throw new DirectoryLoadError(response.status, apiErrorMessageFromPayload(
       response.status,
       body,
       "We could not load this folder. Please try again.",

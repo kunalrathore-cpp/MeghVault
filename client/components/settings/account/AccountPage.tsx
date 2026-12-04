@@ -134,8 +134,13 @@ export function AccountPage({ profile, onAction }: AccountPageProps) {
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Image processing is unavailable in this browser.");
       context.drawImage(image, (image.naturalWidth - square) / 2, (image.naturalHeight - square) / 2, square, square, 0, 0, 320, 320);
-      const profileImage = canvas.toDataURL("image/jpeg", 0.88);
-      if (getDataUrlByteLength(profileImage) > MAX_PROFILE_IMAGE_BYTES) {
+      const profileImage = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("This image could not be processed. Choose another image and try again."));
+        }, "image/jpeg", 0.88);
+      });
+      if (profileImage.size > MAX_PROFILE_IMAGE_BYTES) {
         throw new Error("The processed profile image exceeds the 1 MB limit. Choose a simpler image and try again.");
       }
       await profileMutation.mutateAsync({ profile: profileImage });
@@ -280,13 +285,3 @@ function formatCooldownDuration(seconds: number) {
   }
   return `${seconds} second${seconds === 1 ? "" : "s"}`;
 }
-
-function getDataUrlByteLength(dataUrl: string) {
-  const separatorIndex = dataUrl.indexOf(",");
-  if (separatorIndex < 0) return Number.POSITIVE_INFINITY;
-  const base64 = dataUrl.slice(separatorIndex + 1);
-  const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
-  return Math.max(0, Math.floor(base64.length * 3 / 4) - padding);
-}
-
-

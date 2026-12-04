@@ -1,0 +1,28 @@
+.page { display: flex; flex-direction: column; min-height: min(680px, calc(100svh - 88px)); padding: 28px 32px; color: var(--mv-ink); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; color: var(--mv-muted); font-size: 13px; }
+.breadcrumb a { color: var(--mv-control-text); text-decoration: none; }
+.content { width: min(100%, 490px); margin: auto; padding: 56px 0; text-align: center; }
+.icon { display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 28px; border: 1px solid var(--mv-accent-border); border-radius: 24px; color: var(--mv-accent); background: var(--mv-accent-soft); }
+.label { margin: 0 0 12px; color: var(--mv-muted); font-size: 11px; font-weight: 650; letter-spacing: 1.7px; }
+.content h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); letter-spacing: -0.9px; line-height: 1.2; text-wrap: balance; }
+.description { max-width: 420px; margin: 18px auto 28px; color: var(--mv-muted); font-size: 15px; line-height: 1.75; text-wrap: pretty; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.actions :is(a, button) { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 12px 20px; border: 1px solid var(--mv-border); border-radius: 10px; background: var(--mv-surface); color: var(--mv-control-text); font: inherit; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; }
+.actions .primary { background: var(--mv-accent-fill); border-color: transparent; color: var(--mv-accent-on); }
+.actions button:disabled { opacity: .65; cursor: not-allowed; }
+.page :is(a, button):focus-visible { outline: 3px solid var(--mv-accent); outline-offset: 4px; }
+.status { min-height: 20px; margin: 20px 0 0; color: var(--mv-muted); font-size: 12px; }
+@media (hover: hover) {
+  .actions :is(a, button):hover:not(:disabled) { background: var(--mv-hover); }
+  .actions .primary:hover { background: var(--mv-accent-hover); }
+  .breadcrumb a:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actions :is(a, button) { transition: scale 150ms ease-out, background-color 150ms ease-out; }
+  .actions :is(a, button):active:not(:disabled) { scale: .96; }
+}
+@media (max-width: 540px) {
+  .page { padding: 20px; }
+  .content { padding: 48px 0; }
+  .actions { flex-direction: column; }
+}

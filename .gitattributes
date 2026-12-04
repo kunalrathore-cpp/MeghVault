@@ -1,0 +1,2 @@
+infra/nginx/*.sh text eol=lf
+infra/nginx/*.conf text eol=lf

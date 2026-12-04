@@ -1,0 +1,120 @@
+MeghVault production deployment
+Recorded: 2026-12-04 (Asia/Kolkata)
+
+ARCHITECTURE
+app.meghvault.cloud: Vite frontend -> CloudFront -> private S3 bucket.
+api.meghvault.cloud: Cloudflare proxy -> Nginx HTTPS -> Node on loopback.
+meghvault.cloud: landing page pending; not part of the deployed application.
+Database: existing MongoDB Atlas MeghVault-Production cluster, AWS Mumbai.
+File storage: existing private Cloudflare R2 bucket, meghvault.
+
+FRONTEND
+S3 region: ap-south-1.
+Bucket: meghvault-app-prod-170250922379.
+CloudFront distribution: E2MJAL3JBW8E1W (meghvault-app-prod).
+CloudFront hostname: d3nsl9csf703uo.cloudfront.net.
+app DNS is a DNS-only CNAME pointing to CloudFront.
+Bucket public access is blocked; CloudFront uses Origin Access Control.
+Default root object: index.html. Viewer policy redirects HTTP to HTTPS.
+Custom certificate covers app.meghvault.cloud; CloudFront certificate is in us-east-1.
+Default behavior: meghvault-app-html cache policy (min 0/default 300/max 300).
+/assets/* behavior: CachingOptimized, compression enabled, no routing function.
+Both behaviors use the meghvault-app-security response headers policy.
+meghvault-app-router is published on the default viewer-request event.
+infra/cloudfront/app-router.js rewrites page paths to index.html and preserves
+asset/API paths. Unknown page paths reach the client's branded not-found view.
+
+FRONTEND RELEASE PROCEDURE
+Build from client with npm run build, using the ignored .env.production.
+Upload contents of client/dist to the bucket root; do not upload a dist prefix.
+Upload assets first and index.html last. Keep previous hashed assets available
+for tabs still using an earlier release. Do not delete the bucket before upload.
+Set system-defined Cache-Control metadata as follows:
+  assets/* value: public,max-age=31536000,immutable
+  icons/* value: public,max-age=0,s-maxage=300,must-revalidate
+  index.html value: public,max-age=0,s-maxage=300,must-revalidate
+The metadata key is Cache-Control; do not include "Cache-Control:" in its value.
+index.html Content-Type must be text/html.
+After all uploads succeed, create one /* invalidation and wait for Completed.
+Publish CloudFront function changes separately when its source changes.
+EC2 does not need a restart for frontend-only changes.
+
+BACKEND
+EC2 instance: i-0362bd7bff13f3127, meghvault-api-prod.
+Elastic IP: 15.206.12.21. Region/AZ: ap-south-1 / ap-south-1b.
+Ubuntu 24.04 LTS x86, t3.micro, encrypted 16 GiB gp3 root disk, 2 GiB swap.
+Security group: sg-064951c4289296870 (meghvault-web).
+SSH is restricted to the administrator IP; update that rule if the IP changes.
+Ports 80/443 accept the configured Cloudflare IPv4 prefix list only.
+Do not expose Node port 4000 or MongoDB port 27017 publicly.
+Nginx trusted proxy ranges and the security group prefix list must stay aligned.
+api DNS is a proxied A record pointing to the Elastic IP.
+Cloudflare cache rule "MeghVault API bypass" matches api.meghvault.cloud.
+Use Cloudflare Full (strict) TLS; final dashboard mode was not independently recorded.
+
+Repository checkout: /home/ubuntu/MeghVault (backend-only sparse checkout).
+Private repository uses a read-only deploy key; keep its private file on EC2.
+Backend cwd: /home/ubuntu/MeghVault/server.
+Build: npm ci --include=dev followed by npm run build.
+Node entry point: dist/app.js, listening at 127.0.0.1:4000.
+PM2 process: meghvault-api, single fork; service: pm2-ubuntu.
+pm2 save and systemd startup were configured and verified after reboot.
+For a backend code release, pull reviewed code, install/build, restart the PM2
+process and check logs/health. Save the process list if its configuration changes.
+
+SERVER CONFIGURATION AND CREDENTIALS
+Runtime environment is /home/ubuntu/MeghVault/server/.env, mode 600, ignored by Git.
+Local .env and .env.production files must never be committed.
+Production DB URI was filled on EC2; do not overwrite it with a local template.
+Keep existing encryption/signing secrets stable across releases.
+HOST=127.0.0.1, PORT=4000, NODE_ENV=production, TRUST_PROXY_CIDRS=loopback.
+CLIENT_URL and CORS_ORIGINS: https://app.meghvault.cloud.
+Secure cookies use SameSite=lax. Turnstile is required.
+Frontend VITE_API_BASE_URL: https://api.meghvault.cloud/api.
+Google/GitHub callback registrations use api.meghvault.cloud/api paths;
+localhost registrations were retained for development.
+Atlas database: meghvault; validators and indexes initialized with npm run db:setup.
+Runtime database user retains readWrite@meghvault; temporary dbAdmin was removed.
+Atlas network access must include the EC2 Elastic IP.
+
+NGINX AND CERTIFICATES
+infra/nginx/api.conf -> /etc/nginx/sites-available/meghvault-api,
+symlinked from sites-enabled; the default site was disabled.
+infra/nginx/cloudflare-realip.conf ->
+  /etc/nginx/snippets/meghvault-cloudflare-realip.conf.
+Let's Encrypt certificate: /etc/letsencrypt/live/api.meghvault.cloud/.
+DNS-01 uses Certbot's Cloudflare plugin. The DNS-edit token is scoped to the
+meghvault.cloud zone, with the server IP filter; it is not stored in this repo.
+Root-only credential file: /root/.secrets/certbot/cloudflare.ini (mode 600).
+infra/nginx/renew-nginx.sh -> /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.
+Install the hook executable (mode 755). Keep shell scripts with LF line endings.
+certbot.timer is enabled and active.
+sudo certbot renew --dry-run --run-deploy-hooks succeeded, including nginx -t.
+
+VALIDATION RECORD
+Reported passed by the operator in production:
+- Google/GitHub sign-in, email OTP and integration imports.
+- File upload, preview, download, refresh, Trash and restore.
+- Branded unknown-page/outage handling and recovery after EC2 restart.
+- Operations after removing Atlas temporary dbAdmin privileges.
+- Latest optimized build's login/dashboard/My Drive/Settings navigation.
+Server terminal evidence after reboot:
+- pm2-ubuntu, nginx and certbot.timer active; API online with zero restarts.
+- Loopback unauthenticated session endpoint returned expected 401; swap persisted.
+Local checks for the frontend changes:
+- Production build and lint passed; 60 client tests passed.
+- Tests cover guest import deferral, session cancellation/recovery, directory
+  error status handling, and Blob profile upload without data-URL fetches.
+- Login bundle isolation and error component previews were inspected in a browser.
+
+PENDING / LIMITS OF VERIFICATION
+- Fresh Bangalore full-page performance retest: deferred because KeyCDN rate-limited
+  the operator. Prior baseline: score 91, 1.53 s, 349.9 KB, 73 requests.
+- The original main-JS unused-code warning is not claimed fully eliminated.
+- Duplicate Cache-Control prefix was observed live on index.html; correction was
+  instructed, but confirmation of the corrected live header is still pending.
+- Profile-photo CSP fix passed local tests; an explicit live upload confirmation
+  after that fix has not been recorded.
+- Landing page for the root domain is not implemented.
+- workers/file-gateway/wrangler.jsonc retains an older app-domain API route;
+  do not deploy it unchanged for the separate API-domain architecture.

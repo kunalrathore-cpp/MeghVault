@@ -12,7 +12,8 @@ import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/
 import { useNavigate } from "react-router-dom";
 import { AlertCircle, Check, Download, File, FileStack, Folder, FolderInput, FolderPlus, LoaderCircle, Plus, Search, Trash2, UploadCloud, X } from "lucide-react";
 import { WorkspacePageHeader } from "@/components/main-layout/WorkspacePageHeader";
-import { getDirectoryListing } from "@/lib/api/directory";
+import { DirectoryLoadError, getDirectoryListing } from "@/lib/api/directory";
+import { DirectoryFailure } from "./DirectoryFailure";
 import { createFolder, downloadItem, downloadSelected, getStarredIds, moveItems, moveToTrash, renameItem, toggleStar, updateFolderColor } from "@/lib/api/files";
 import { fileQueryKeys } from "@/lib/query-keys";
 import { folderColorLabels, type FolderColor } from "@/lib/folders/folder-color";
@@ -90,7 +91,9 @@ export function MyFiles({ onImport, directoryId = null }: Pick<FilesActions, "on
   const activeItem = useFilesUi((state) => state.activeItem);
   const closeDialog = useFilesUi((state) => state.closeDialog);
   const setMenuId = useFilesUi((state) => state.setMenuId);
-  const listing = useQuery({ queryKey: fileQueryKeys.directory.listing(parentId), queryFn: ({ signal }) => getDirectoryListing(parentId, signal) });
+  const listing = useQuery({ queryKey: fileQueryKeys.directory.listing(parentId), queryFn: ({ signal }) => getDirectoryListing(parentId, signal),
+    retry: (count, error) => !(error instanceof DirectoryLoadError && [401, 403, 404].includes(error.status)) && count < 1,
+  });
   const breadcrumbs = listing.data?.breadcrumbs ?? (parentId
     ? [{ id: null, name: "My Drive" }, { id: parentId, name: "Folder" }]
     : [{ id: null, name: "My Drive" }]);
@@ -323,6 +326,8 @@ export function MyFiles({ onImport, directoryId = null }: Pick<FilesActions, "on
     : items.length === 0 && !parentId ? { title: "Your drive is empty", description: "Upload a file or create a folder to get started." }
     : { title: "This folder is empty", description: "Upload a file or create a folder here." };
 
+  if (listing.isError) return <DirectoryFailure error={listing.error} busy={listing.isFetching} retry={() => { void listing.refetch(); }} />;
+
   return <div className={styles.page}>
     {isExternalDragOver ? <div className={styles.externalDropOverlay} role="status" aria-live="polite">
       <span><UploadCloud aria-hidden="true" /></span>
@@ -364,7 +369,6 @@ export function MyFiles({ onImport, directoryId = null }: Pick<FilesActions, "on
       onDropItems={handleBreadcrumbDrop}
     />
     {listing.isPending ? <section className={styles.emptyState} data-radius-surface="card" role="status"><span><LoaderCircle className={styles.spinner} /></span><h2>Loading your files</h2><p>Fetching this folder from your secure storage.</p></section> : null}
-    {listing.isError ? <section className={styles.emptyState} data-radius-surface="card" role="alert"><span><AlertCircle /></span><h2>Unable to load this folder</h2><p>{listing.error.message}</p><button type="button" onClick={() => void listing.refetch()}>Try again</button></section> : null}
     {listing.isSuccess ? <>
       {showFolders ? <section className={styles.itemSection} aria-labelledby="root-folders-title"><h2 className={styles.itemSectionTitle} id="root-folders-title">Folders</h2><FolderCards folders={folders} viewMode={viewMode} onOpen={(folder) => navigate(folder.id)} selectedIds={selectedIds} onSelect={toggleItemSelection} starredIds={starredIds} onAction={handleAction} dragSelection={selectedItems} onDropItems={handleInternalDrop} onExternalDrop={handleExternalDrop} ariaLabel="Folders in this location" /></section> : null}
       {showFiles ? <section className={styles.itemSection} aria-labelledby="root-files-title"><h2 className={styles.itemSectionTitle} id="root-files-title">Files</h2><FileCards files={files} viewMode={viewMode} parentId={parentId} dragSelection={selectedItems} onUpload={handleUpload} onExternalDrop={handleExternalDrop} onOpen={(file) => openDialog("preview", file)} onSelect={toggleItemSelection} selectedIds={selectedIds} starredIds={starredIds} onAction={handleAction} /></section> : null}

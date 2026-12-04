@@ -4,6 +4,7 @@ import {
   getSession,
   requireSession,
   safeReturnTo,
+  SessionUnavailableError,
 } from "../../../lib/auth/session";
 test("SPA guards preserve cookies, verify sessions per navigation and deny non-admin access", async (t) => {
   process.env.VITE_API_BASE_URL = "http://localhost:4000/api";
@@ -42,6 +43,32 @@ test("SPA guards preserve cookies, verify sessions per navigation and deny non-a
   await assert.rejects(requireSession(request("/directory")), /unavailable/);
   assert.ok(mock.mock.callCount() >= 6);
   delete process.env.VITE_API_BASE_URL;
+});
+
+test("network outages stay on the requested route instead of expiring the session", async (t) => {
+  t.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    assert.ok(init?.signal, "session checks must have a bounded timeout");
+    throw new TypeError("Failed to fetch");
+  });
+  await assert.rejects(requireSession({ request: new Request("https://app.example/directory") }), SessionUnavailableError);
+});
+
+test("an aborted navigation is preserved, not reported as an outage", async (t) => {
+  const controller = new AbortController();
+  controller.abort();
+  const aborted = new DOMException("Navigation cancelled", "AbortError");
+  t.mock.method(globalThis, "fetch", async () => { throw aborted; });
+  await assert.rejects(getSession(controller.signal), (error) => error === aborted);
+});
+
+test("session checks recover when the service comes back", async (t) => {
+  let available = false;
+  t.mock.method(globalThis, "fetch", async () => available
+    ? Response.json({ role: "User" })
+    : new Response("<html>Bad gateway</html>", { status: 502 }));
+  await assert.rejects(getSession(), SessionUnavailableError);
+  available = true;
+  assert.deepEqual(await getSession(), { role: "User" });
 });
 test("auth return destinations only allow existing public share routes", () => {
   for (const value of [
