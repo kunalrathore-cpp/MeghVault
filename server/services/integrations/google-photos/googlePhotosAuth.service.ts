@@ -1,7 +1,7 @@
 import { safeLogError } from "../../../utils/safeLogError.util.js";
 import "dotenv/config";
 import { OAuth2Client } from "google-auth-library";
-import { google } from "googleapis";
+import { oauth2 as createOAuth2Api } from "googleapis/build/src/apis/oauth2/index.js";
 import User from "../../../models/user.model.js";
 import { encryptToken, decryptToken } from "../../encryption.service.js";
 import { readGoogleAccessToken, trackGoogleTokenUpdates } from "../../googleTokenStorage.service.js";
@@ -59,7 +59,7 @@ export async function exchangePhotosCode(code) {
 
   let email = null;
   try {
-    const oauth2 = google.oauth2({ version: "v2", auth: client });
+    const oauth2 = createOAuth2Api({ version: "v2", auth: client });
     const { data } = await oauth2.userinfo.get();
     email = data.email || null;
   } catch (err) {

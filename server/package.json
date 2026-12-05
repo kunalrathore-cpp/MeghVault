@@ -4,7 +4,7 @@
   "main": "dist/app.js",
   "scripts": {
     "dev": "tsx watch app.ts",
-    "build": "node node_modules/typescript/bin/tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('data','dist/data',{recursive:true})\"",
+    "build": "node scripts/build.mjs",
     "start": "node dist/app.js",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
     "local:check": "tsx scripts/checkLocalConfig.ts",
