@@ -4,6 +4,7 @@ import { OAuth2Client } from "google-auth-library";
 import { google } from "googleapis";
 import User from "../../../models/user.model.js";
 import { encryptToken, decryptToken } from "../../encryption.service.js";
+import { readGoogleAccessToken, trackGoogleTokenUpdates } from "../../googleTokenStorage.service.js";
 
 const clientId = (process.env.GOOGLE_CLIENT_ID || "")
   .trim()
@@ -41,7 +42,6 @@ export function generatePhotosAuthUrl(state) {
     prompt: "consent",
     scope: [
       "https://www.googleapis.com/auth/photospicker.mediaitems.readonly",
-      "https://www.googleapis.com/auth/photoslibrary.readonly",
       "https://www.googleapis.com/auth/userinfo.email",
       "https://www.googleapis.com/auth/userinfo.profile",
     ],
@@ -82,7 +82,7 @@ export async function saveUserPhotosCredentials(userId, { tokens, email }) {
 
   const updateFields = {
     "integrations.googlePhotos.connected": true,
-    "integrations.googlePhotos.accessToken": tokens.access_token || null,
+    "integrations.googlePhotos.accessToken": encryptToken(tokens.access_token),
     "integrations.googlePhotos.expiryDate": tokens.expiry_date || null,
     ...(email ? { "integrations.googlePhotos.email": email } : {}),
   };
@@ -116,30 +116,20 @@ export async function getAuthenticatedPhotosClient(userId) {
   }
 
   const plainRefreshToken = decryptToken(encryptedRefreshToken);
+  const plainAccessToken = await readGoogleAccessToken(userId, "googlePhotos", accessToken);
   const client = createPhotosOAuthClient();
 
   client.setCredentials({
     refresh_token: plainRefreshToken,
-    access_token: accessToken,
+    access_token: plainAccessToken,
     expiry_date: expiryDate,
   });
 
-  // Listen to automatic token refreshes by google-auth-library
-  client.on("tokens", async (newTokens) => {
-    const updates = {
-      "integrations.googlePhotos.accessToken": newTokens.access_token,
-      "integrations.googlePhotos.expiryDate": newTokens.expiry_date,
-    };
-    if (newTokens.refresh_token) {
-      updates["integrations.googlePhotos.refreshToken"] = encryptToken(
-        newTokens.refresh_token
-      );
-    }
-    await User.updateOne({ _id: userId }, { $set: updates });
-  });
+  const flushTokenUpdates = trackGoogleTokenUpdates(client, userId, "googlePhotos");
 
   const tokenResponse = await client.getAccessToken();
-  const currentAccessToken = tokenResponse?.token || accessToken;
+  await flushTokenUpdates();
+  const currentAccessToken = tokenResponse?.token || plainAccessToken;
 
   return {
     client,

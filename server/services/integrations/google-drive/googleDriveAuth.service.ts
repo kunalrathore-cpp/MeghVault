@@ -4,6 +4,7 @@ import { OAuth2Client } from "google-auth-library";
 import { google } from "googleapis";
 import User from "../../../models/user.model.js";
 import { encryptToken, decryptToken } from "../../encryption.service.js";
+import { readGoogleAccessToken, trackGoogleTokenUpdates } from "../../googleTokenStorage.service.js";
 
 const clientId = (process.env.GOOGLE_CLIENT_ID || "")
   .trim()
@@ -80,7 +81,7 @@ export async function saveUserDriveCredentials(userId, { tokens, email }) {
 
   const updateFields = {
     "integrations.googleDrive.connected": true,
-    "integrations.googleDrive.accessToken": tokens.access_token || null,
+    "integrations.googleDrive.accessToken": encryptToken(tokens.access_token),
     "integrations.googleDrive.expiryDate": tokens.expiry_date || null,
     ...(email ? { "integrations.googleDrive.email": email } : {}),
   };
@@ -115,31 +116,21 @@ export async function getAuthenticatedDriveClient(userId) {
   }
 
   const plainRefreshToken = decryptToken(encryptedRefreshToken);
+  const plainAccessToken = await readGoogleAccessToken(userId, "googleDrive", accessToken);
   const client = createDriveOAuthClient();
 
   client.setCredentials({
     refresh_token: plainRefreshToken,
-    access_token: accessToken,
+    access_token: plainAccessToken,
     expiry_date: expiryDate,
   });
 
-  // Listen to automatic token refreshes by google-auth-library
-  client.on("tokens", async (newTokens) => {
-    const updates = {
-      "integrations.googleDrive.accessToken": newTokens.access_token,
-      "integrations.googleDrive.expiryDate": newTokens.expiry_date,
-    };
-    if (newTokens.refresh_token) {
-      updates["integrations.googleDrive.refreshToken"] = encryptToken(
-        newTokens.refresh_token
-      );
-    }
-    await User.updateOne({ _id: userId }, { $set: updates });
-  });
+  const flushTokenUpdates = trackGoogleTokenUpdates(client, userId, "googleDrive");
 
   // Force get/refresh token to ensure validity for the native Picker and backend streaming
   const tokenResponse = await client.getAccessToken();
-  const currentAccessToken = tokenResponse?.token || accessToken;
+  await flushTokenUpdates();
+  const currentAccessToken = tokenResponse?.token || plainAccessToken;
 
   const drive = google.drive({ version: "v3", auth: client });
 
