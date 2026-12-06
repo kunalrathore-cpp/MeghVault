@@ -1,0 +1,33 @@
+Custom origin error page - updated 2026-12-06
+Status: installed on EC2; operator verified custom origin 404 HTML, preserved
+session 401 JSON, and active Nginx/PM2. Commands below are reinstall/check reference.
+
+Install error.html first (0644) at /var/www/meghvault-errors/error.html.
+Then install api.conf at /etc/nginx/sites-available/meghvault-api.
+Keep the existing symlink, real-IP snippet and certificate paths.
+Back up the active api config before replacing it.
+Run sudo nginx -t; reload only if it succeeds.
+
+Scope:
+- Nginx-generated errors for the HTTPS API virtual host use a standalone page.
+- Error status is preserved; no redirect or false 200 response.
+- No scripts, external fonts, remote images, diagnostic strings or API dependency.
+- No caching; direct access to the internal page returns a custom 404.
+- Existing backend JSON errors are passed through (proxy_intercept_errors off).
+- A stopped Nginx/EC2 cannot serve a page; Cloudflare handles that gateway failure.
+- server_tokens off hides version, not the stock origin Server: nginx header.
+  The operator separately installed headers_more and configured more_clear_headers
+  Server on EC2; the origin header was verified absent. That module/directive is
+  outside api.conf, so deploying api.conf alone does not reproduce header removal.
+  Public API traffic is Cloudflare-proxied and origin access is restricted to it.
+  Custom branding is not a substitute for security patches or access controls.
+
+Non-disruptive verification on EC2 after installation:
+curl --noproxy '*' --resolve api.meghvault.cloud:443:127.0.0.1 -sS -D - https://api.meghvault.cloud/_meghvault-error.html
+Expect 404 with custom page and Cache-Control: no-store; no nginx text in body.
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4000/api/user/session
+Expect 401 (no cookie).
+curl --noproxy '*' --resolve api.meghvault.cloud:443:127.0.0.1 -sS -D - https://api.meghvault.cloud/api/user/session
+Expect 401 and existing JSON, not the HTML error page.
+Do not stop the production app just to test 502. Use a separate loopback-only
+test virtual host with an unavailable upstream for a controlled gateway test.

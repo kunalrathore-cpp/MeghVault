@@ -14,7 +14,7 @@
 .status { min-height: 20px; margin: 20px 0 0; color: var(--mv-muted); font-size: 12px; }
 @media (hover: hover) {
   .actions :is(a, button):hover:not(:disabled) { background: var(--mv-hover); }
-  .actions .primary:hover { background: var(--mv-accent-hover); }
+  .actions .primary:hover:not(:disabled) { background: var(--mv-accent-hover); color: var(--mv-accent-on); }
   .breadcrumb a:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: no-preference) {

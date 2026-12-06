@@ -10,6 +10,7 @@
   --mv-danger: #b4233a;
   --mv-danger-solid: #c92f48;
   --mv-warning: #8a5a00;
+  --mv-dialog-surface: #ffffff;
   --mv-radius-card: 16px;
   --mv-radius-panel: 16px;
   --mv-radius-nested-card: 12px;
@@ -181,7 +182,7 @@ html[data-theme] [data-glass-appearance="flat"] [data-radius-surface] {
 
 @media (hover: hover) {
 
-  html[data-theme] [data-radius-surface]:is(button,
+  :where(html[data-theme] [data-radius-surface]:is(button,
     a,
     [role="button"],
     [role="tab"],
@@ -190,12 +191,13 @@ html[data-theme] [data-glass-appearance="flat"] [data-radius-surface] {
     [role="switch"],
     [role="checkbox"],
     [role="menuitem"],
-    [data-glass-hover="active"]):not(:disabled):not([aria-disabled="true"]):not([data-glass-appearance="custom"]):not([data-glass-hover="none"]):not([data-theme-surface="heading"]):not([aria-checked="true"]):not([aria-pressed="true"]):hover {
+    [data-glass-hover="active"]):not(:disabled):not([aria-disabled="true"]):not([data-glass-appearance="custom"]):not([data-glass-hover="none"]):not([data-theme-surface="heading"]):not([aria-checked="true"]):not([aria-pressed="true"])):hover {
     background: var(--mv-glass-surface-raised);
   }
 }
 
 html[data-theme="dark"] {
+  --mv-dialog-surface: #18191e;
   color-scheme: dark;
   --mv-danger: #ff7b8a;
   --mv-danger-solid: #c92f48;

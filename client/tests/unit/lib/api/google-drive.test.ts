@@ -1,8 +1,32 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { importGoogleDriveItem } from "../../../../lib/api/integrations/google-drive/google-drive";
+import { disconnectGoogleDrive, importGoogleDriveItem } from "../../../../lib/api/integrations/google-drive/google-drive";
 
 const item = { id: "drive-folder", name: "Certificates", mimeType: "application/vnd.google-apps.folder" };
+
+test("disconnect clears the saved connection through the authenticated POST endpoint and surfaces failures", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+  process.env.NEXT_PUBLIC_API_BASE_URL = "http://localhost:4000/api";
+  try {
+    const controller = new AbortController();
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), "http://localhost:4000/api/google-drive/disconnect");
+      assert.equal(options?.method, "POST");
+      assert.equal(options?.credentials, "include");
+      assert.equal(options?.cache, "no-store");
+      assert.equal(options?.signal, controller.signal);
+      return new Response(null, { status: 200 });
+    };
+    await disconnectGoogleDrive(controller.signal);
+    globalThis.fetch = async () => new Response(JSON.stringify({ error: "Could not clear connection" }), { status: 500, headers: { "Content-Type": "application/json" } });
+    await assert.rejects(() => disconnectGoogleDrive(), /Could not clear connection/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalBase === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
+    else process.env.NEXT_PUBLIC_API_BASE_URL = originalBase;
+  }
+});
 
 async function withProgressStream(chunks: string[], run: () => Promise<void>) {
   const originalFetch = globalThis.fetch;

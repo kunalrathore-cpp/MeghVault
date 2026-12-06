@@ -1,0 +1,100 @@
+Google OAuth verification reference - updated 2026-12-06
+Status: operator submitted the verification form and published production access.
+Latest operator screenshot: homepage and branding checks passed; privacy policy
+under review. Scope approval and any required assessment remain pending.
+Search Console domain ownership is verified. This is a dated status snapshot.
+Operator selected preservation of full Drive browsing/folder imports and Photos
+Picker imports, accepting required verification/assessment.
+
+SUBMITTED SCOPE SET
+openid
+https://www.googleapis.com/auth/userinfo.email
+https://www.googleapis.com/auth/userinfo.profile
+https://www.googleapis.com/auth/drive.readonly
+https://www.googleapis.com/auth/photospicker.mediaitems.readonly
+
+The Photos scope cleanup is deployed; photoslibrary.readonly is not in this set.
+Google removed that scope on March 31, 2025. Verification does not restore removed
+whole-library Photos APIs. Preserve current user-selected Photos Picker imports.
+No Drive scope change or migration to drive.file is included.
+
+READINESS CHECKLIST REFERENCE (NOT A CLAIM EVERY CHECK HAS PASSED)
+Verify meghvault.cloud ownership in Search Console with the project owner identity.
+Check APIs enabled: Drive API, Google Picker API (official Drive picker), Photos
+Picker API. Keep existing client IDs and production callback registrations.
+Check branding identity, support email, homepage, privacy/terms URLs and domain.
+Privacy and in-product disclosures must accurately describe actual data access,
+storage, sharing, retention, consent, disconnection and deletion behaviour. Review
+token-at-rest claims against implementation before attesting security compliance.
+Confirm account deletion and physical R2 cleanup retries work with test data.
+Do not claim that disconnecting deletes previously imported files.
+
+SCOPE JUSTIFICATION REFERENCE - KEEP ALIGNED WITH DEPLOYED BEHAVIOUR
+Drive readonly:
+MeghVault lets an authenticated user browse their Google Drive files and folder
+hierarchy, select files or folders, and initiate imports into their private
+MeghVault storage. Read access is used to list metadata, enumerate descendants of
+selected folders and download the selected content, including supported exports
+of Google-native documents. The app does not edit or delete the source Drive
+files. The current full-browser and recursive-folder workflow needs access beyond
+files individually granted through drive.file. The review team must assess
+whether this justification meets Google's least-privilege requirements.
+
+Photos Picker:
+MeghVault opens Google Photos Picker after the user chooses to import photos.
+The permission creates and polls the picker session and retrieves metadata and
+download URLs for the media selected by that user. The selected content is copied
+to their private MeghVault storage. The integration does not claim unrestricted
+access to all existing Google Photos albums or library contents.
+
+OIDC/email/profile:
+Used to identify the Google account at sign-in and show account identity; email
+also distinguishes the account connected to an import integration.
+
+DEMO VIDEO REFERENCE
+Submitted video: https://www.youtube.com/watch?v=4tNUBM8Y6Uk
+The following is the preparation outline, not an independent audit of the video.
+Use an operator-owned test account and non-private sample files. Do not record
+client secrets, access/refresh tokens, signed storage URLs, .env or unrelated data.
+Show app URL, homepage/legal links, Google sign-in and each consent scope.
+Show Drive connect, full folder browser, selected folder/descendant import and
+result in My Drive. Show original files unchanged in Google Drive.
+Show Photos connect, actual Google Photos Picker selection and imported result.
+Show disconnect/reconnect, deletion of imported test files and account/data
+deletion controls. Explain that disconnect and deletion have separate effects.
+Make the video accessible to Google's review team and follow its current video
+requirements; English narration/captions make scope usage clear.
+
+ORIGINAL CONSOLE WORKFLOW REFERENCE (SUBMISSION COMPLETED)
+After technical/readiness checks: Data Access scope declarations/justifications;
+Audience production publishing as required by Verification Center; brand
+verification then publish approved branding; scope verification submission with
+video and accurate data flow/security information. Follow actual Console gating.
+Production status alone does not approve sensitive/restricted scopes.
+Do not expand public use of unapproved scopes while review is pending.
+
+ASSESSMENT
+drive.readonly is restricted. Server-side processing/storage means the restricted
+data security assessment requirement applies unless Google confirms an exception.
+Follow Google's assessor/tier instructions; do not invent certifications or claim
+approval. Obtain quotes only when the review team identifies the required route.
+An annual assessment may involve external fees. Approval is not guaranteed by
+completing a form, paying for an assessment, or preserving an existing feature.
+Photos use must independently satisfy its API User Data and Developer Policy;
+describe actual user-initiated import/export functionality, not a misleading use.
+
+NEXT STEP
+Monitor the project's contact email and Verification Center for review requests.
+Access and refresh token encryption is deployed. The operator's latest database
+dry run reported plaintext=0, encrypted=2, invalid=0; do not rotate the encryption
+secret as part of verification. This does not establish whole-site security.
+Safe Browsing is a separate review: the operator submitted an incorrect-warning
+report and subsequently reported sign-in working on multiple PCs. Search Console
+clearance has not been confirmed; do not equate login success with final clearance.
+
+SOURCES
+https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+https://developers.google.com/photos/overview/authorization
+https://developers.google.com/photos/support/api-policy
+https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
+https://support.google.com/cloud/answer/13461325

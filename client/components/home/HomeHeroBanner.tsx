@@ -1,29 +1,40 @@
 
 import { Cloud, FileSpreadsheet, Play, Scissors } from "lucide-react";
 import { useEffect, useState } from "react";
+import { getHomeGreeting, millisecondsToNextMinute } from "@/lib/home-greeting";
 import styles from "./HomeHeroBanner.module.css";
 
 type HomeHeroBannerProps = { userName?: string };
 
-function getGreeting(hour: number) {
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
-
 export function HomeHeroBanner({ userName }: HomeHeroBannerProps) {
-  const [greeting, setGreeting] = useState("");
+  const [greeting, setGreeting] = useState(() => getHomeGreeting());
+  const displayName = userName?.trim();
 
   useEffect(() => {
-    const updateGreeting = window.setTimeout(() => setGreeting(getGreeting(new Date().getHours())), 0);
-    return () => window.clearTimeout(updateGreeting);
+    let timer: number;
+    const updateGreeting = () => {
+      window.clearTimeout(timer);
+      setGreeting(getHomeGreeting());
+      timer = window.setTimeout(updateGreeting, millisecondsToNextMinute());
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") updateGreeting();
+    };
+    timer = window.setTimeout(updateGreeting, millisecondsToNextMinute());
+    window.addEventListener("focus", updateGreeting);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", updateGreeting);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
   return (
     <section className={styles.banner} data-radius-surface="panel" data-theme-surface="heading" aria-labelledby="home-hero-title">
       <div className={styles.bannerContent}>
         <h1 className={styles.title} id="home-hero-title">
-          {greeting || "Welcome"}{userName ? <>,<span>{userName}</span></> : null}
+          {greeting}{displayName ? <>,{" "}<span>{displayName}</span></> : null}
         </h1>
         <p className={styles.description}>Your workspace is secure, organized, and synced across your connected clouds.</p>
       </div>

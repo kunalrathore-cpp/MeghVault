@@ -1,0 +1,64 @@
+MeghVault OAuth branding reference - updated 2026-12-06
+Status: Google branding is verified and shown to users, per operator screenshots.
+Production publishing and scope verification submission are completed; scope
+review is pending. GitHub instructions below remain a configuration reference,
+not confirmation that its provider-console changes have been saved.
+Do not repeat completed setup or replace existing OAuth clients.
+
+Current sign-in is authorization-code OAuth via popup, with redirect fallback.
+This is not the Google Identity Services One Tap prompt. Branding changes do not
+implement One Tap or require changing client IDs, secrets, scopes or callbacks.
+
+Logo exports from existing client/public/icons/meghvault-logo.svg:
+google-oauth-120.png: 120x120 PNG.
+github-oauth-256.png: 256x256 PNG.
+No change to the existing app/landing logo.
+
+GOOGLE
+Use the existing Cloud project that owns the production GOOGLE_CLIENT_ID.
+Google Auth Platform > Branding:
+App name: MeghVault
+Support email: select an available email the operator monitors (public-facing).
+Logo: google-oauth-120.png
+Homepage: https://meghvault.cloud/
+Privacy: https://app.meghvault.cloud/privacy
+Terms: https://app.meghvault.cloud/terms
+Authorized domain: meghvault.cloud (registrable domain, no scheme/subdomains).
+Developer contact: an operator-controlled monitored email.
+Verify ownership of meghvault.cloud in Google Search Console using the same
+Google identity authorized for project verification; use its actual DNS TXT token.
+Preserve existing authorized domains if needed by other active integrations.
+Save draft branding; use Verify Branding, resolve findings, then Publish branding
+when offered. Name/logo display is not verified merely by saving the form.
+Review current Audience and Data Access before publication. Do not blindly change
+project audience/scopes: the project may also serve Drive/Photos integrations.
+Sign-in code requests openid, email, profile; integration permissions are separate.
+Keep the existing client and its production redirect:
+https://api.meghvault.cloud/api/auth/google/callback
+Confirm actual production configured redirect before editing credentials.
+
+GITHUB
+https://github.com/settings/developers > OAuth Apps > existing production app.
+Select the app matching production GITHUB_CLIENT_ID (ID is not a client secret).
+Application name: MeghVault
+Homepage URL: https://meghvault.cloud/
+Description: Store, organize, preview and share your files with MeghVault.
+Application logo: github-oauth-256.png
+Badge background color: #1D4ED8 (if field appears).
+Keep the existing callback:
+https://api.meghvault.cloud/api/auth/github/callback
+Confirm actual production configured redirect before editing credentials.
+Update application; no secret regeneration, new OAuth app or permissions needed.
+Do not change a separate GitHub repository-import application by mistake.
+
+VERIFY
+Test existing app Google and GitHub buttons after published branding is active.
+Use a separate browser session/account if consent is already remembered.
+Inspect provider name/logo, cancellation, successful callback and final dashboard.
+Do not revoke production user grants just to force the consent screen to appear.
+No frontend S3 publish or PM2 restart for provider branding-only changes.
+
+Official sources:
+https://support.google.com/cloud/answer/15549049
+https://developers.google.com/identity/verification/authentication-verification
+https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-a-custom-badge-for-your-oauth-app

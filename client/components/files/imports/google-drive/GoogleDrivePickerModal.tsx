@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, ChevronRight, CloudDownload, Folder, LoaderCircle, Search, ShieldAlert, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, CloudDownload, Folder, LoaderCircle, Search, ShieldAlert, Unplug, X } from "lucide-react";
 import { FileIcon } from "react-file-icon";
 import { getFileTypeIcon } from "@/lib/files/file-type-icon";
 import { listGoogleDriveFiles, type GoogleDriveFile } from "@/lib/api/integrations/google-drive/google-drive";
@@ -17,6 +17,8 @@ type GoogleDrivePickerModalProps = {
   onImport: (items: readonly GoogleDriveFile[]) => void;
   onOpenOfficialPicker: () => void;
   isOpeningOfficialPicker: boolean;
+  onDisconnect: () => void;
+  isDisconnecting: boolean;
 };
 
 const folderMimeType = "application/vnd.google-apps.folder";
@@ -57,6 +59,8 @@ export function GoogleDrivePickerModal({
   onImport,
   onOpenOfficialPicker,
   isOpeningOfficialPicker,
+  onDisconnect,
+  isDisconnecting,
 }: GoogleDrivePickerModalProps) {
   const mounted = useSyncExternalStore(subscribeToHydration, getClientMountedSnapshot, getServerMountedSnapshot);
   const [currentFolder, setCurrentFolder] = useState<Breadcrumb>({ id: "root", name: "My Drive" });
@@ -177,7 +181,7 @@ export function GoogleDrivePickerModal({
         if (event.currentTarget === event.target) onClose();
       }}
     >
-      <section className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="drive-picker-title" data-radius-surface="panel">
+      <section className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="drive-picker-title" data-radius-surface="panel" data-glass-appearance="custom">
         <header className={styles.header}>
           <div className={styles.titleGroup}>
             <span className={styles.driveMark} aria-hidden="true"><SourceBadge source="google-drive" compact /></span>
@@ -187,7 +191,10 @@ export function GoogleDrivePickerModal({
             </div>
           </div>
           <div className={styles.headerActions}>
-            <button className={styles.officialPickerButton} type="button" onClick={onOpenOfficialPicker} disabled={isOpeningOfficialPicker} aria-label="Open Google Official Picker" title="Open Google’s official Drive picker">
+            <button className={styles.disconnectButton} type="button" onClick={onDisconnect} disabled={isDisconnecting || isOpeningOfficialPicker} aria-label={isDisconnecting ? "Disconnecting Google Drive" : "Disconnect Google Drive"} title="Disconnect Google Drive and clear saved connection">
+              {isDisconnecting ? <LoaderCircle className={styles.spinner} aria-hidden="true" /> : <Unplug aria-hidden="true" />}
+            </button>
+            <button className={styles.officialPickerButton} type="button" onClick={onOpenOfficialPicker} disabled={isOpeningOfficialPicker || isDisconnecting} aria-label="Open Google Official Picker" title="Open Google’s official Drive picker">
               <SourceBadge source="google-drive" compact />
               <span>{isOpeningOfficialPicker ? "Opening Picker…" : "Google Official Picker"}</span>
             </button>
@@ -228,7 +235,7 @@ export function GoogleDrivePickerModal({
 
         <div className={styles.content} aria-busy={listing.isPending || listing.isFetchingNextPage}>
           {listing.isPending ? <div className={styles.state}><LoaderCircle className={styles.spinner} /><strong>Loading your Google Drive</strong><span>Getting the items in this folder…</span></div> : null}
-          {listing.isError ? <div className={styles.state} role="alert"><strong>Could not load Google Drive</strong><span>{readableError(listing.error)}</span><button type="button" className={styles.secondaryButton} onClick={() => void listing.refetch()}>Try again</button></div> : null}
+          {listing.isError ? <div className={styles.state} role="alert"><strong>Could not load Google Drive</strong><span>{readableError(listing.error)}</span><span>If you removed access in your Google account, disconnect above and connect Google Drive again.</span><button type="button" className={styles.secondaryButton} disabled={isDisconnecting} onClick={() => void listing.refetch()}>Try again</button></div> : null}
           {listing.isSuccess && items.length === 0 ? <div className={styles.state}><Folder aria-hidden="true" /><strong>{activeSearch ? "No matching items" : "This folder is empty"}</strong><span>{activeSearch ? "Try a different search." : "Choose another folder or search your Drive."}</span></div> : null}
           {listing.isSuccess && items.length > 0 ? <div className={styles.itemGroups}>
             {[
@@ -272,7 +279,7 @@ export function GoogleDrivePickerModal({
           </span>
           <div>
             <button className={styles.secondaryButton} type="button" onClick={onClose}>Cancel</button>
-            <button className={styles.importButton} type="button" disabled={!selectedCount} onClick={() => onImport([...selectedItems.values()])}>
+            <button className={styles.importButton} type="button" disabled={!selectedCount || isDisconnecting} onClick={() => onImport([...selectedItems.values()])}>
               <CloudDownload aria-hidden="true" />Import selected{selectedCount ? " (" + selectedCount + ")" : ""}
             </button>
           </div>

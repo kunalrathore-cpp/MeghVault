@@ -33,9 +33,13 @@
 }
 
 .secondary {
-  border: 1px solid #dce3ec;
-  background: #fff;
-  color: #45516b;
+  border: 1px solid var(--mv-border);
+  background: var(--mv-control-surface);
+  color: var(--mv-control-text);
+}
+
+@media (hover: hover) {
+  .secondary:hover:not(:disabled) { background: var(--mv-control-hover); color: var(--mv-ink); border-color: var(--mv-accent-border); }
 }
 
 .button:disabled {

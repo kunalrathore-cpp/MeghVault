@@ -1,0 +1,37 @@
+Drive recovery and theme fixes - updated 2026-12-06
+Status: frontend fixes were published to the existing app distribution. This file
+records the changes and repeat-deployment procedure. Existing backend disconnect
+endpoint used; committing this reference does not require another deployment.
+
+Drive picker adds a labelled disconnect icon immediately before Official Picker.
+POST /api/google-drive/disconnect clears stored integration tokens on the server.
+On success the client closes the picker, cancels Drive queries, removes file-list
+cache and marks connection status false. Next import click uses existing OAuth
+connect flow. Failure leaves the picker open and reports the error. No file deletion.
+Disconnect remains available when listing fails; an error hint explains recovery
+after revoking access through Google account settings.
+
+Light/dark picker panels now use opaque semantic dialog surfaces. Drive warning
+uses theme warning text. Drive import buttons use paired accent-fill/accent-on
+tokens instead of a raw accent with hardcoded white text. Shared secondary button
+uses semantic tokens and has a light-theme hover state. Global glass hover is a
+low-specificity fallback so component states take precedence. DirectoryFailure
+primary hover specificity fixed: secondary hover no longer overrides its fill.
+
+Local verification: production build/lint; Drive API disconnect/import tests;
+fixture using actual components for populated picker, selection, disconnect button
+placement, primary hover and mobile width. Fixture data was synthetic and temporary
+preview files removed. Seven accents in both light/dark primary hover measured
+at 5.80:1 or higher. This is not an audit of every application state.
+The component fixture checks do not establish live revoked-Google-access ->
+disconnect -> reconnect verification; that requires a separate authenticated test.
+
+Publish client/dist to existing app bucket preserving paths and cache metadata:
+assets first (public,max-age=31536000,immutable), index.html last
+(public,max-age=0,s-maxage=300,must-revalidate).
+Keep older hashed assets for existing tabs. Invalidate /* on app distribution
+E2MJAL3JBW8E1W after uploads. No landing upload or EC2 restart required.
+
+Provider branding status is recorded separately in branding/OAUTH-BRANDING.txt
+and branding/GOOGLE-VERIFICATION.txt. Google branding is verified and production
+scope review is pending. Do not add scopes as part of UI fixes.

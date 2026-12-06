@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getApiBaseUrl } from "@/lib/auth/config";
 import { getImportAvailability, importSettingsQueryKeys } from "@/lib/api/import-settings";
 import {
+  disconnectGoogleDrive,
   getGoogleDriveAuthUrl,
   getGoogleDrivePickerAccessToken,
   getGoogleDriveStatus,
@@ -163,6 +164,7 @@ export function ImportSources({
   const [photosReadyToPick, setPhotosReadyToPick] = useState(false);
   const [isGithubConnecting, setIsGithubConnecting] = useState(false);
   const [isGithubPickerOpen, setIsGithubPickerOpen] = useState(false);
+  const [isDriveDisconnecting, setIsDriveDisconnecting] = useState(false);
   const popupRef = useRef<Window | null>(null);
   const photosPopupRef = useRef<Window | null>(null);
   const githubPopupRef = useRef<Window | null>(null);
@@ -514,6 +516,23 @@ export function ImportSources({
     setIsGithubPickerOpen(false);
   };
 
+  const disconnectDriveAccount = async () => {
+    if (isDriveDisconnecting) return;
+    setIsDriveDisconnecting(true);
+    try {
+      await disconnectGoogleDrive();
+      await queryClient.cancelQueries({ queryKey: ["google-drive"] });
+      setIsPickerOpen(false);
+      queryClient.removeQueries({ queryKey: ["google-drive", "files"] });
+      queryClient.setQueryData(["google-drive", "status"], { connected: false });
+      showSuccess({ title: "Google Drive disconnected", message: "Saved connection cleared. Connect Google Drive again to choose an account. Your files are unchanged." });
+    } catch (error) {
+      showError({ title: "Could not disconnect Google Drive", message: error instanceof Error ? error.message : "Please try again." });
+    } finally {
+      setIsDriveDisconnecting(false);
+    }
+  };
+
   const disconnectGithubAccount = async () => {
     try {
       await disconnectGithub();
@@ -782,6 +801,8 @@ export function ImportSources({
           onImport={queueImport}
           onOpenOfficialPicker={openOfficialPicker}
           isOpeningOfficialPicker={isOpeningOfficialPicker}
+          onDisconnect={() => void disconnectDriveAccount()}
+          isDisconnecting={isDriveDisconnecting}
         />
       ) : null}
       {isGithubPickerOpen ? (

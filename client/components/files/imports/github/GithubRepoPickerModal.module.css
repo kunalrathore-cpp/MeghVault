@@ -17,7 +17,7 @@
   flex-direction: column;
   overflow: hidden;
   color: var(--mv-ink);
-  background: var(--mv-glass-surface, var(--mv-surface-raised));
+  background: var(--mv-dialog-surface);
   border: 1px solid var(--mv-glass-border, var(--mv-border));
   border-radius: var(--mv-radius-panel, 18px);
   box-shadow: 0 30px 100px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.08);

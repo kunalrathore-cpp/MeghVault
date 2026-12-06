@@ -85,6 +85,17 @@ async function requestJson(path: string, signal?: AbortSignal) {
   return response.json() as Promise<unknown>;
 }
 
+export async function disconnectGoogleDrive(signal?: AbortSignal) {
+  const response = await fetch(apiUrl("/google-drive/disconnect"), {
+    method: "POST",
+    credentials: "include",
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  if (!response.ok) throw new Error(await readResponseError(response));
+}
+
 export async function getGoogleDriveAuthUrl(signal?: AbortSignal) {
   const parsed = authUrlSchema.safeParse(await requestJson("/google-drive/auth-url", signal));
   if (!parsed.success) throw new Error("The Google Drive authorization response was invalid.");
