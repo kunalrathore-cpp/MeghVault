@@ -67,6 +67,9 @@ type UploadContextValue = {
 };
 
 const UploadContext = createContext<UploadContextValue | null>(null);
+type UploadActions = Omit<UploadContextValue, "uploads" | "isTrayOpen">;
+const UploadActionsContext = createContext<UploadActions | null>(null);
+const PendingPhotosImportContext = createContext(false);
 
 export function UploadProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
@@ -439,9 +442,8 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     controllersRef.current.forEach((controller) => controller.abort());
   }, []);
 
-  const value = useMemo<UploadContextValue>(() => ({
-    uploads,
-    isTrayOpen,
+  // Enqueue/cancel consumers must not subscribe to every byte-progress update.
+  const actions = useMemo<UploadActions>(() => ({
     setIsTrayOpen,
     enqueueFiles,
     enqueueGoogleDriveImports,
@@ -452,9 +454,25 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     retryUpload,
     clearCompleted,
     dismissTray,
-  }), [uploads, isTrayOpen, enqueueFiles, enqueueGoogleDriveImports, enqueueGooglePhotosImports, enqueueGithubImports, cancelUpload, cancelAll, retryUpload, clearCompleted, dismissTray]);
+  }), [enqueueFiles, enqueueGoogleDriveImports, enqueueGooglePhotosImports, enqueueGithubImports, cancelUpload, cancelAll, retryUpload, clearCompleted, dismissTray]);
+  const value = useMemo<UploadContextValue>(() => ({ ...actions, uploads, isTrayOpen }), [actions, uploads, isTrayOpen]);
+  const hasPendingPhotosImport = uploads.some((upload) => upload.kind === "google-photos-import" && (upload.status === "pending" || upload.status === "uploading"));
 
-  return <UploadContext.Provider value={value}>{children}</UploadContext.Provider>;
+  return <UploadActionsContext.Provider value={actions}>
+    <PendingPhotosImportContext.Provider value={hasPendingPhotosImport}>
+      <UploadContext.Provider value={value}>{children}</UploadContext.Provider>
+    </PendingPhotosImportContext.Provider>
+  </UploadActionsContext.Provider>;
+}
+
+export function useUploadActions() {
+  const context = useContext(UploadActionsContext);
+  if (!context) throw new Error("useUploadActions must be used inside UploadProvider.");
+  return context;
+}
+
+export function useHasPendingPhotosImport() {
+  return useContext(PendingPhotosImportContext);
 }
 
 export function useUploadManager() {

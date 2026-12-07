@@ -322,7 +322,7 @@ export function AuthForm({ returnTo = "/" }: { returnTo?: string }) {
         </p>
       </header>
 
-      <div className={styles.steps} aria-label="Authentication progress">
+      <div className={styles.steps} role="group" aria-label="Authentication progress">
         <div className={`${styles.step} ${!isCodeStep ? styles.stepActive : styles.stepComplete}`}>
           <span className={styles.stepNumber}>1</span>
           <span>Your email</span>
@@ -469,7 +469,7 @@ export function AuthForm({ returnTo = "/" }: { returnTo?: string }) {
         </div>
       </> : null}
 
-      <div className={styles.authBenefits} aria-label="MeghVault benefits">
+      <div className={styles.authBenefits} role="group" aria-label="MeghVault benefits">
         <div className={styles.authBenefit}><ShieldIcon aria-hidden="true" /><span>Secure &amp; Private</span></div>
         <div className={styles.authBenefit}><UploadIcon aria-hidden="true" /><span>Fast Upload</span></div>
         <div className={styles.authBenefit}><CloudIcon aria-hidden="true" /><span>Cloud Storage</span></div>

@@ -14,7 +14,8 @@ export async function getSession(
   const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
   let response: Response;
   try {
-    response = await fetch(`${getApiBaseUrl()}/user/session`, {
+    // This probe represents guests explicitly; protected APIs still require authentication.
+    response = await fetch(`${getApiBaseUrl()}/user/session-status`, {
       credentials: "include",
       cache: "no-store",
       signal: requestSignal,
@@ -33,10 +34,10 @@ export async function getSession(
     !value ||
     typeof value !== "object" ||
     !("role" in value) ||
-    (value.role !== "Admin" && value.role !== "User")
+    (value.role !== null && value.role !== "Admin" && value.role !== "User")
   )
     throw new Error("Unexpected session response.");
-  return { role: value.role };
+  return value.role === null ? null : { role: value.role };
 }
 export function safeReturnTo(value: string | null) {
   return value && /^\/share\/[A-Za-z0-9]{1,12}$/.test(value) ? value : "/";

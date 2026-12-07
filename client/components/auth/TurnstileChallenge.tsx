@@ -72,7 +72,7 @@ export function TurnstileChallenge({
     };
   }, [onToken]);
   return (
-    <div aria-label="Security verification">
+    <div role="group" aria-label="Security verification">
       <div ref={container} />
       {failed ? (
         <p role="alert">

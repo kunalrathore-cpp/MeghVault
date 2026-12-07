@@ -240,6 +240,9 @@
 .bulkKinds { color: var(--mv-muted); font-size: 12px; }
 .bulkSpacer { flex: 1; }
 .dialogBackdrop { position: fixed; z-index: 100; inset: 0; display: grid; overscroll-behavior: contain; place-items: center; background: rgba(4, 8, 14, .28); -webkit-backdrop-filter: blur(12px) saturate(115%); backdrop-filter: blur(12px) saturate(115%); padding: 20px; }
+@media (hover: none) and (pointer: coarse) {
+  .dialogBackdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(4, 8, 14, .6); }
+}
 .dialogPanel { width: min(100%, 550px); max-height: min(90vh, 850px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--mv-border); border-radius: 18px; background: #fff; box-shadow: 0 16px 44px rgba(0,0,0,.22); color: var(--mv-ink); }
 :global(html[data-theme="dark"]) .dialogPanel { background: #1b1c20; }
 .dialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--mv-glass-border); padding: 18px 20px; }
@@ -270,6 +273,12 @@
   overflow: hidden;
 }
 .previewDialogPanel .dialogHeader { flex: 0 0 auto; }
+.previewDialogPanel:fullscreen,
+.previewDialogPanel[data-preview-expanded="true"] {
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  border-radius: 0; background: var(--mv-dialog-surface);
+}
+.previewDialogPanel[data-preview-expanded="true"] { position: fixed; inset: 0; }
 .previewDialogPanel .previewBody {
   display: grid;
   flex: 1 1 auto;
@@ -333,6 +342,12 @@
 }
 
 .previewBody > p { color: var(--mv-muted); text-align: center; }
+.previewHeaderActions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.previewDialogPanel .previewHeaderActions button { width: 44px; height: 44px; }
+.previewHeaderActions button:focus-visible { outline: 2px solid var(--mv-accent); outline-offset: 2px; }
+.previewHeaderActions button[aria-pressed="true"] { color: var(--mv-ink); background: var(--mv-accent-soft); }
+.previewImageDialogPanel:fullscreen .previewBody,
+.previewImageDialogPanel[data-preview-expanded="true"] .previewBody { width: 100%; flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
 @media (max-width: 600px) { .dialogBackdrop { padding: 10px; } .bulkBar { top: 0; } .bulkSpacer { display: none; } .bulkBar button { flex: 1; justify-content: center; } .actionMenu { right: 0; } }
 
 

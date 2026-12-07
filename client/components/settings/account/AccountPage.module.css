@@ -250,7 +250,7 @@
 
 .profileEditor {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   gap: 10px;
   margin-top: 16px;
@@ -278,15 +278,26 @@
 
 .nameForm input {
   min-width: 0;
-  flex: 1;
-  height: 38px;
+  flex: 1 1 auto;
+  min-height: 44px;
   border: 1px solid var(--mv-glass-border);
   border-radius: 10px;
   background: var(--mv-glass-surface-raised);
   color: var(--mv-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   padding: 0 11px;
+}
+
+.nameForm .primaryButton {
+  min-height: 44px;
+}
+
+.nameForm .primaryButton:disabled {
+  border-color: var(--mv-glass-border);
+  background: var(--mv-glass-surface-raised);
+  color: var(--mv-muted);
+  opacity: 1;
 }
 
 .nameForm input:focus-visible {
@@ -657,8 +668,8 @@
   }
 
   .nameForm > div {
-    align-items: stretch;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nameForm input,

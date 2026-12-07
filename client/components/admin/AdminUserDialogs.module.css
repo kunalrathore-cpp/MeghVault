@@ -1,4 +1,7 @@
 .backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; overflow-y: auto; background: rgba(6, 12, 23, .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 20px; }
+@media (hover: none) and (pointer: coarse) {
+  .backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .dialog { width: min(100%, 500px); overflow: hidden; border: 1px solid var(--mv-glass-border); border-radius: 18px; background: var(--mv-glass-surface); color: var(--mv-ink); box-shadow: var(--mv-glass-shadow); }
 .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--mv-border); padding: 18px 20px; }
 .title { display: flex; align-items: center; gap: 11px; min-width: 0; }

@@ -25,7 +25,7 @@ import { ListingViewToggle } from "./ListingViewToggle";
 import { FilesDialogs } from "./FilesDialogs";
 import { ImportSources } from "./imports/ImportSources";
 import { sourceLabels } from "./SourceBadge";
-import { useUploadManager } from "./UploadProvider";
+import { useUploadActions } from "./UploadProvider";
 import type { DirectoryItem, FilesActions, VaultFile, VaultFolder } from "./files.types";
 import type { ItemAction } from "./CardActions";
 import { BreadcrumbTrail } from "./BreadcrumbTrail";
@@ -80,7 +80,7 @@ export function MyFiles({ onImport, directoryId = null }: Pick<FilesActions, "on
   const navigateRoute = useNavigate();
   const parentId = directoryId;
   const queryClient = useQueryClient();
-  const { enqueueFiles } = useUploadManager();
+  const { enqueueFiles } = useUploadActions();
   const selectedIds = useFilesUi((state) => state.selectedIds);
   const clearSelected = useFilesUi((state) => state.clearSelected);
   const removeSelected = useFilesUi((state) => state.removeSelected);

@@ -25,7 +25,7 @@
 }
 .formHeader p {
   margin: 5px 0 0;
-  color: #74819a;
+  color: #596981;
   font-size: 16px;
 }
 .steps {
@@ -39,7 +39,7 @@
   min-width: 96px;
   justify-items: center;
   gap: 8px;
-  color: #78869f;
+  color: #596981;
   font-size: 12px;
   font-weight: 550;
 }
@@ -85,6 +85,10 @@
   display: grid;
   gap: 16px;
 }
+.formPanel :is(a, button, input):focus-visible {
+  outline: 2px solid var(--mv-blue);
+  outline-offset: 3px;
+}
 .fieldGroup {
   display: grid;
   gap: 7px;
@@ -112,7 +116,7 @@
     box-shadow 160ms ease;
 }
 .fieldControl input::placeholder {
-  color: #a3aec0;
+  color: #596981;
 }
 @media (hover: hover) {
 .fieldControl input:hover {
@@ -167,7 +171,7 @@
   margin: 0;
   border-radius: 9px;
   background: #eef6ff;
-  color: var(--mv-blue);
+  color: var(--mv-blue-dark);
   font-size: 14px;
   line-height: 1.45;
   padding: 11px 14px;
@@ -179,13 +183,13 @@
 }
 .otpExpired {
   margin: -2px 0 0;
-  color: #f0444e;
+  color: #c43c4a;
   font-size: 15px;
   text-align: center;
 }
 .otpTimer {
   margin: -2px 0 0;
-  color: #71809a;
+  color: #596981;
   font-size: 14px;
   text-align: center;
 }
@@ -211,7 +215,7 @@
     box-shadow 160ms ease;
 }
 .verificationInput::placeholder {
-  color: #8995a8;
+  color: #596981;
   font-size: 19px;
   letter-spacing: 0.1em;
 }
@@ -263,7 +267,7 @@
   align-items: center;
   gap: 14px;
   margin: 21px 0 17px;
-  color: #8994a7;
+  color: #596981;
   font-size: 12px;
 }
 .divider::before,
@@ -335,7 +339,7 @@
   gap: 8px;
   padding: 0 11px;
   border-right: 1px solid #e0e5ec;
-  color: #7e8ba1;
+  color: #596981;
   font-size: 11px;
   text-align: center;
 }
@@ -350,14 +354,15 @@
 .legalCopy {
   max-width: 410px;
   margin: 16px auto 0;
-  color: #8c97a9;
+  color: #596981;
   font-size: 11px;
   line-height: 1.45;
   text-align: center;
 }
 .legalCopy a {
   color: var(--mv-blue);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 @media (hover: hover) {
 .legalCopy a:hover {
@@ -427,9 +432,14 @@
   color: #a8caff;
 }
 
+:global(html[data-theme="dark"]) .formNoticeError,
+:global(html[data-theme="dark"]) .fieldError,
+:global(html[data-theme="dark"]) .otpExpired {
+  color: #ff9aa4;
+}
+
 :global(html[data-theme="dark"]) .formNoticeError {
   background: rgba(198, 55, 71, 0.16);
-  color: #ff9aa4;
 }
 
 :global(html[data-theme="dark"]) .successNotice {

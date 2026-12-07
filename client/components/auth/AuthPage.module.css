@@ -58,7 +58,7 @@
 }
 .eyebrow {
   margin: 0 0 21px;
-  color: var(--mv-blue);
+  color: var(--mv-blue-dark);
   font-size: 10px;
   font-weight: 760;
   letter-spacing: 0.4em;
@@ -133,7 +133,7 @@
 .featureDescription {
   max-width: 255px;
   margin: 0;
-  color: #6e7c96;
+  color: #536480;
   font-size: 13px;
   line-height: 1.32;
 }

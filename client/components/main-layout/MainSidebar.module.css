@@ -643,7 +643,7 @@ button.profileCard:focus-visible {
   right: 0;
   bottom: 0;
   display: grid;
-  width: 16px;
+  width: 24px;
   place-items: center;
   border: 0;
   background: transparent;
@@ -1521,4 +1521,11 @@ button.profileCard:focus-visible {
 }
 :global(html[data-theme="dark"]) .sidebar .navigationGroup .navigationLink.danger:hover {
   color: var(--mv-ink);
+}
+
+/* Reserve the resize target so it never overlaps navigation hit areas. */
+@media (min-width: 821px) {
+  .sidebar {
+    padding-right: 28px;
+  }
 }

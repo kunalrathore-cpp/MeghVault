@@ -8,12 +8,13 @@ import {
 } from "../../../lib/auth/session";
 test("SPA guards preserve cookies, verify sessions per navigation and deny non-admin access", async (t) => {
   process.env.VITE_API_BASE_URL = "http://localhost:4000/api";
-  let role = "User",
+  let role: string | null = "User",
     status = 200;
   const mock = t.mock.method(
     globalThis,
     "fetch",
-    async (_url: unknown, init?: RequestInit) => {
+    async (url: unknown, init?: RequestInit) => {
+      assert.equal(url, "http://localhost:4000/api/user/session-status");
       assert.equal(init?.credentials, "include");
       assert.equal(init?.cache, "no-store");
       return Response.json({ role }, { status });
@@ -33,12 +34,14 @@ test("SPA guards preserve cookies, verify sessions per navigation and deny non-a
   assert.deepEqual(await requireSession(request("/admin/users/123")), {
     role: "Admin",
   });
-  status = 401;
+  role = null;
   assert.equal(await getSession(), null);
   await assert.rejects(
     requireSession(request("/settings")),
     (e) => e instanceof Response && e.headers.get("location") === "/auth",
   );
+  status = 401;
+  assert.equal(await getSession(), null);
   status = 503;
   await assert.rejects(requireSession(request("/directory")), /unavailable/);
   assert.ok(mock.mock.callCount() >= 6);
@@ -70,6 +73,17 @@ test("session checks recover when the service comes back", async (t) => {
   available = true;
   assert.deepEqual(await getSession(), { role: "User" });
 });
+
+test("malformed session probes never grant access or silently sign out", async (t) => {
+  let body: unknown;
+  t.mock.method(globalThis, "fetch", async () => Response.json(body));
+  for (body of [{}, { role: "Owner" }, { role: false }, null]) {
+    await assert.rejects(
+      requireSession({ request: new Request("https://app.example/directory") }),
+      /Unexpected session response/,
+    );
+  }
+});
 test("auth return destinations only allow existing public share routes", () => {
   for (const value of [
     null,
@@ -94,7 +108,7 @@ test("relative API requests keep session checks on the frontend origin after a r
   });
   let expectedOrigin = "";
   t.mock.method(globalThis, "fetch", async (url: unknown, init?: RequestInit) => {
-    assert.equal(url, `${expectedOrigin}/api/user/session`);
+    assert.equal(url, `${expectedOrigin}/api/user/session-status`);
     assert.equal(init?.credentials, "include");
     assert.equal(init?.cache, "no-store");
     return Response.json({ role: "User" });

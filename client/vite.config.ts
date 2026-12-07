@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { getSecurityHeaders } from "./lib/security-headers.ts";
+import { pdfAssets } from "./lib/build/pdf-assets.ts";
 
 const apiProxy = {
   "/api": {
@@ -31,18 +32,18 @@ const previewDocuments: Plugin = {
 };
 
 export default defineConfig({
-  plugins: [react(), previewDocuments],
+  plugins: [react(), previewDocuments, pdfAssets()],
   resolve: { alias: { "@": fileURLToPath(new URL(".", import.meta.url)) } },
   // Existing public keys continue to work during migration. Never expose server prefixes.
   envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   server: {
-    host: "127.0.0.1",
+    host: "localhost",
     port: 3000,
     strictPort: true,
     proxy: apiProxy,
   },
   preview: {
-    host: "127.0.0.1",
+    host: "localhost",
     port: 3000,
     strictPort: true,
     proxy: apiProxy,

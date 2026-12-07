@@ -28,6 +28,11 @@ import { formatByteCount, formatFileSize, formatModifiedAt } from "./file-format
 import { useFilesUi } from "@/stores/files-ui.store";
 import { useToastStore } from "@/stores/toast.store";
 import styles from "./MyFiles.module.css";
+import { documentPreviewKind } from "@/lib/files/preview-policy";
+import { DocumentPreview } from "./previews/DocumentPreview";
+import { PreviewExpandButton } from "./previews/PreviewExpandButton";
+import { PreviewSkeleton } from "./previews/PreviewSkeleton";
+import { MediaPreview } from "./previews/MediaPreview";
 
 type DialogProps = {
   parentId: string | null;
@@ -171,7 +176,7 @@ function ShareSwitch({ checked, disabled, label, onChange }: {
 }
 
 function readableError(error: unknown) { return error instanceof Error ? error.message : "Unable to load this information."; }
-function isPreviewable(name: string) { return /\.(png|jpe?g|gif|webp|svg|pdf|mp4|webm|mov|mp3|wav)$/i.test(name); }
+function isPreviewable(name: string) { return Boolean(documentPreviewKind(name)) || /\.(png|jpe?g|gif|webp|svg|mp4|webm|mov|mp3|wav)$/i.test(name); }
 function isImage(name: string) { return /\.(png|jpe?g|gif|webp|svg)$/i.test(name); }
 function isVideo(name: string) { return /\.(mp4|webm|mov)$/i.test(name); }
 function isAudio(name: string) { return /\.(mp3|wav)$/i.test(name); }
@@ -246,6 +251,7 @@ export function FilesDialogs({
   const access = useFileAccessUrl(activeItem?.kind === "file" ? activeItem.id : undefined, dialog === "preview" || dialog === "details");
   const closeDialog = useFilesUi((state) => state.closeDialog);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previewPanelRef = useRef<HTMLElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const busyRef = useRef(busy);
   const [name, setName] = useState(dialog === "rename" ? activeItem?.name ?? "" : "");
@@ -305,7 +311,7 @@ export function FilesDialogs({
     if (nameInput) { nameInput.focus(); if (dialog === "rename") nameInput.select(); }
     else closeButtonRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !busyRef.current) closeDialog();
+      if (event.key === "Escape" && !event.defaultPrevented && !document.fullscreenElement && !busyRef.current) closeDialog();
       if (event.key === "Tab") {
         const panel = closeButtonRef.current?.closest<HTMLElement>("[role='dialog']");
         const focusable = panel ? [...panel.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex='0']")] : [];
@@ -433,13 +439,16 @@ export function FilesDialogs({
   }
 
   return createPortal(<div className={styles.dialogBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget && !busy && !shareBusy) closeDialog(); }}>
-    <section className={panelClass} role="dialog" aria-modal="true" aria-labelledby="files-dialog-title" aria-describedby={dialog === "details" && activeItem ? "files-dialog-subtitle" : undefined}>
+    <section ref={previewPanelRef} className={panelClass} role="dialog" aria-modal="true" aria-labelledby="files-dialog-title" aria-describedby={dialog === "details" && activeItem ? "files-dialog-subtitle" : undefined}>
       <header className={styles.dialogHeader}>
         <div className={styles.dialogHeading}>
           <span className={styles.dialogHeadingIcon} aria-hidden="true">{dialog === "move" ? <FolderInput /> : dialog === "share" ? <Share2 /> : dialog === "details" ? <Info /> : dialog === "preview" ? <Eye /> : dialog === "folder-color" ? <Palette /> : <Folder />}</span>
-          <div><h2 id="files-dialog-title">{title}</h2>{activeItem && dialog !== "create" && dialog !== "rename" ? <p id="files-dialog-subtitle" title={activeItem.name}>{activeItem.name}</p> : null}</div>
+          <div><h2 id="files-dialog-title">{title}</h2>{activeItem && dialog !== "create" && dialog !== "rename" && dialog !== "preview" ? <p id="files-dialog-subtitle" title={activeItem.name}>{activeItem.name}</p> : null}</div>
         </div>
-        <button ref={closeButtonRef} className={styles.dialogClose} type="button" onClick={closeDialog} disabled={busy || shareBusy} aria-label="Close dialog"><X aria-hidden="true" /></button>
+        <div className={styles.previewHeaderActions}>
+          {dialog === "preview" ? <PreviewExpandButton panel={previewPanelRef} className={styles.dialogClose}/> : null}
+          <button ref={closeButtonRef} className={styles.dialogClose} type="button" onClick={closeDialog} disabled={busy || shareBusy} aria-label="Close dialog"><X aria-hidden="true" /></button>
+        </div>
       </header>
       {error ? <p className={styles.dialogError} role="alert">{error}</p> : null}
 
@@ -545,16 +554,11 @@ export function FilesDialogs({
 
       {dialog === "preview" && activeItem?.kind === "file" ? <div className={styles.previewBody}>
         {!isPreviewable(activeItem.name) ? <p>Preview is unavailable for this file type. Download it to open the file.</p> : null}
-        {access.isPending ? <p role="status">Loading preview…</p> : null}
+        {access.isPending && isPreviewable(activeItem.name) ? <PreviewSkeleton variant={isImage(activeItem.name)||isVideo(activeItem.name)||isAudio(activeItem.name)?"media":"document"}/> : null}
         {access.isError ? <p role="alert">{readableError(access.error)}</p> : null}
-        {directUrl && isImage(activeItem.name) ? (
-          // Preserve intrinsic dimensions for full-size private previews; do not proxy or cache them through the image optimizer.
-          <img src={directUrl} alt={activeItem.name} decoding="async" />
-        ) : null}
-        {directUrl && isVideo(activeItem.name) ? <video src={directUrl} controls preload="metadata" /> : null}
-        {directUrl && isAudio(activeItem.name) ? <audio src={directUrl} controls preload="metadata" /> : null}
-        {directUrl && /\.pdf$/i.test(activeItem.name) ? <iframe src={directUrl} title={activeItem.name} /> : null}
-        <div className={styles.dialogFooter}><button type="button" onClick={() => onItemAction("download", activeItem)}><Download aria-hidden="true" />Download</button><a href={directUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Open</a></div>
+        {directUrl && (isImage(activeItem.name)||isVideo(activeItem.name)||isAudio(activeItem.name)) ? <MediaPreview key={`${directUrl}:${activeItem.name}`} url={directUrl} name={activeItem.name} kind={isImage(activeItem.name)?"image":isVideo(activeItem.name)?"video":"audio"}/> : null}
+        {directUrl && documentPreviewKind(activeItem.name) ? <DocumentPreview url={directUrl} name={activeItem.name} /> : null}
+        <div className={styles.dialogFooter}><button type="button" onClick={() => onItemAction("download", activeItem)}><Download aria-hidden="true" />Download</button><a href={directUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Open in browser</a></div>
       </div> : null}
     </section>
   </div>, document.body);

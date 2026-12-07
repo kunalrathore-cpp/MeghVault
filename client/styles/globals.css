@@ -142,6 +142,14 @@ html[data-theme] [data-radius-surface] {
   backdrop-filter: var(--mv-glass-blur) !important;
 }
 
+/* Touch browsers avoid a separate backdrop capture for every glass surface.
+   Keep the existing palette, gradients and saved glass preference intact. */
+@media (hover: none) and (pointer: coarse) {
+  html[data-theme] {
+    --mv-glass-blur: none;
+  }
+}
+
 html[data-theme] :is([data-radius-surface="card"],
   [data-radius-surface="panel"],
   [data-radius-surface="nested-card"]):not([data-glass-appearance="custom"]):not([data-theme-surface="heading"]):not([aria-checked="true"]):not([aria-pressed="true"]) {

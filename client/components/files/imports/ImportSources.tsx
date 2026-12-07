@@ -25,7 +25,7 @@ import {
   type GithubImportSelection,
 } from "@/lib/api/integrations/github/github";
 import { useToastStore } from "@/stores/toast.store";
-import { useUploadManager } from "../UploadProvider";
+import { useHasPendingPhotosImport, useUploadActions } from "../UploadProvider";
 import { GoogleDrivePickerModal } from "./google-drive/GoogleDrivePickerModal";
 import { GithubRepoPickerModal } from "./github/GithubRepoPickerModal";
 import type { FilesActions, ImportProvider } from "../files.types";
@@ -145,11 +145,10 @@ export function ImportSources({
   const showError = useToastStore((state) => state.showError);
   const showInfo = useToastStore((state) => state.showInfo);
   const {
-    uploads,
     enqueueGoogleDriveImports,
     enqueueGooglePhotosImports,
     enqueueGithubImports,
-  } = useUploadManager();
+  } = useUploadActions();
   const [isConnecting, setIsConnecting] = useState(false);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [isOpeningOfficialPicker, setIsOpeningOfficialPicker] = useState(false);
@@ -160,7 +159,7 @@ export function ImportSources({
   const photosEmail = photosStatus.data?.connected ? photosStatus.data.email ?? null : null;
   const githubUser = githubStatus.data?.connected ? githubStatus.data : null;
   const [photosBusy, setPhotosBusy] = useState<"connecting" | "picking" | "fetching" | null>(null);
-  const hasPendingPhotosImport = uploads.some((upload) => upload.kind === "google-photos-import" && (upload.status === "pending" || upload.status === "uploading"));
+  const hasPendingPhotosImport = useHasPendingPhotosImport();
   const [photosReadyToPick, setPhotosReadyToPick] = useState(false);
   const [isGithubConnecting, setIsGithubConnecting] = useState(false);
   const [isGithubPickerOpen, setIsGithubPickerOpen] = useState(false);
