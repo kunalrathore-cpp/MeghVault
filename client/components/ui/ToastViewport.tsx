@@ -53,6 +53,7 @@ export function ToastViewport() {
             data-radius-surface="panel"
             data-glass-appearance="custom"
             style={style}
+            data-overlay-surface=""
             role={toast.type === "error" ? "alert" : "status"}
             aria-live={toast.type === "error" ? "assertive" : "polite"}
           >

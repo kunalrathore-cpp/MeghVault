@@ -76,5 +76,6 @@ workers/**/.wrangler/
 
 #extra
 .codex
+.agents
 JS Client
 /server/storage/

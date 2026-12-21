@@ -45,17 +45,23 @@ export function CardActions({ item, isStarred, source, onAction, showSource = tr
       const bounds = trigger.getBoundingClientRect();
       const menuHeight = menu.scrollHeight;
       const margin = 10;
-      const spaceAbove = Math.max(0, bounds.top - margin);
-      const spaceBelow = Math.max(0, window.innerHeight - bounds.bottom - margin);
+      const viewport = window.visualViewport;
+      const viewportTop = (viewport?.offsetTop ?? 0) + margin;
+      const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight) - margin * 2;
+      const viewportLeft = (viewport?.offsetLeft ?? 0) + margin;
+      const viewportRight = viewportLeft + (viewport?.width ?? window.innerWidth) - margin * 2;
+      menu.style.maxWidth = `${Math.max(0, viewportRight - viewportLeft)}px`;
+      const spaceAbove = Math.max(0, bounds.top - viewportTop - 6);
+      const spaceBelow = Math.max(0, viewportBottom - bounds.bottom - 6);
       const opensAbove = spaceBelow < menuHeight && spaceAbove > spaceBelow;
       const availableHeight = opensAbove ? spaceAbove : spaceBelow;
-      const maxHeight = Math.max(120, Math.min(menuHeight, availableHeight));
-      const top = opensAbove
-        ? Math.max(margin, bounds.top - maxHeight - 6)
-        : Math.min(bounds.bottom + 6, window.innerHeight - maxHeight - margin);
+      const maxHeight = Math.max(0, Math.min(menuHeight, Math.max(120, availableHeight), viewportBottom - viewportTop));
+      const preferredTop = opensAbove ? bounds.top - maxHeight - 6 : bounds.bottom + 6;
+      const top = Math.max(viewportTop, Math.min(preferredTop, viewportBottom - maxHeight));
       menu.style.position = "fixed";
       menu.style.top = `${top}px`;
-      menu.style.right = `${Math.max(margin, window.innerWidth - bounds.right)}px`;
+      menu.style.left = `${Math.max(viewportLeft, Math.min(bounds.right - menu.offsetWidth, viewportRight - menu.offsetWidth))}px`;
+      menu.style.right = "auto";
       menu.style.bottom = "auto";
       menu.style.maxHeight = `${maxHeight}px`;
     };
@@ -63,9 +69,13 @@ export function CardActions({ item, isStarred, source, onAction, showSource = tr
     updatePlacement();
     window.addEventListener("resize", updatePlacement);
     window.addEventListener("scroll", updatePlacement, true);
+    window.visualViewport?.addEventListener("resize", updatePlacement);
+    window.visualViewport?.addEventListener("scroll", updatePlacement);
     return () => {
       window.removeEventListener("resize", updatePlacement);
       window.removeEventListener("scroll", updatePlacement, true);
+      window.visualViewport?.removeEventListener("resize", updatePlacement);
+      window.visualViewport?.removeEventListener("scroll", updatePlacement);
     };
   }, [open]);
   const actions: { key: ItemAction; label: string; Icon: LucideIcon }[] = [

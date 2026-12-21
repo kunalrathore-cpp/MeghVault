@@ -443,7 +443,7 @@ export function FilesDialogs({
       <header className={styles.dialogHeader}>
         <div className={styles.dialogHeading}>
           <span className={styles.dialogHeadingIcon} aria-hidden="true">{dialog === "move" ? <FolderInput /> : dialog === "share" ? <Share2 /> : dialog === "details" ? <Info /> : dialog === "preview" ? <Eye /> : dialog === "folder-color" ? <Palette /> : <Folder />}</span>
-          <div><h2 id="files-dialog-title">{title}</h2>{activeItem && dialog !== "create" && dialog !== "rename" && dialog !== "preview" ? <p id="files-dialog-subtitle" title={activeItem.name}>{activeItem.name}</p> : null}</div>
+          <div><h2 id="files-dialog-title" title={title}>{title}</h2>{activeItem && dialog !== "create" && dialog !== "rename" && dialog !== "preview" ? <p id="files-dialog-subtitle" title={activeItem.name}>{activeItem.name}</p> : null}</div>
         </div>
         <div className={styles.previewHeaderActions}>
           {dialog === "preview" ? <PreviewExpandButton panel={previewPanelRef} className={styles.dialogClose}/> : null}

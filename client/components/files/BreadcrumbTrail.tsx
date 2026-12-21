@@ -74,13 +74,21 @@ export function BreadcrumbTrail({ breadcrumbs, currentFolder, onNavigate, onCrea
 
     function positionPopover() {
       const anchorRect = anchorElement.getBoundingClientRect();
-      const menuRect = menuElement.getBoundingClientRect();
       const inset = 12;
-      const left = Math.max(inset, Math.min(anchorRect.left, window.innerWidth - menuRect.width - inset));
+      const viewport = window.visualViewport;
+      const viewportTop = (viewport?.offsetTop ?? 0) + inset;
+      const viewportLeft = (viewport?.offsetLeft ?? 0) + inset;
+      const viewportRight = viewportLeft + (viewport?.width ?? window.innerWidth) - inset * 2;
+      const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight) - inset * 2;
+      menuElement.style.maxWidth = `${Math.max(0, viewportRight - viewportLeft)}px`;
+      menuElement.style.maxHeight = `${Math.max(0, viewportBottom - viewportTop)}px`;
+      const menuRect = menuElement.getBoundingClientRect();
+      const left = Math.max(viewportLeft, Math.min(anchorRect.left, viewportRight - menuRect.width));
       const belowTop = anchorRect.bottom + 7;
-      const top = belowTop + menuRect.height <= window.innerHeight - inset
+      const preferredTop = belowTop + menuRect.height <= viewportBottom
         ? belowTop
-        : Math.max(inset, anchorRect.top - menuRect.height - 7);
+        : anchorRect.top - menuRect.height - 7;
+      const top = Math.max(viewportTop, Math.min(preferredTop, viewportBottom - menuRect.height));
       menuElement.style.left = `${left}px`;
       menuElement.style.top = `${top}px`;
       menuElement.style.visibility = "visible";
@@ -89,9 +97,13 @@ export function BreadcrumbTrail({ breadcrumbs, currentFolder, onNavigate, onCrea
     positionPopover();
     window.addEventListener("resize", positionPopover);
     window.addEventListener("scroll", positionPopover, true);
+    window.visualViewport?.addEventListener("resize", positionPopover);
+    window.visualViewport?.addEventListener("scroll", positionPopover);
     return () => {
       window.removeEventListener("resize", positionPopover);
       window.removeEventListener("scroll", positionPopover, true);
+      window.visualViewport?.removeEventListener("resize", positionPopover);
+      window.visualViewport?.removeEventListener("scroll", positionPopover);
     };
   }, [popover, safeBreadcrumbs.length, hiddenAncestors.length]);
 

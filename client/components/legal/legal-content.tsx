@@ -151,7 +151,7 @@ export const privacyDocument: LegalDocument = {
         <p>Provider sign-in can supply your verified email, name, avatar, and account identifier. Connecting an import integration is a separate authorization with the permissions presented by that provider.</p>
         <ul>
           <li><strong>Google Drive:</strong> authorized read access can list accessible file and folder metadata and retrieve content you select for import. Google’s picker may receive a short-lived access token in your browser.</li>
-          <li><strong>Google Photos:</strong> authorized picker or library access retrieves selected media and the metadata needed to import it.</li>
+          <li><strong>Google Photos:</strong> when you select photos or videos in the Google Photos Picker, MeghVault retrieves those selected media items and the metadata needed to import them.</li>
           <li><strong>GitHub:</strong> authorized access lists repositories and branches and retrieves selected repository content. Requested repository permissions may include private repositories, depending on your authorization.</li>
         </ul>
         <p>Saved provider access and refresh tokens are encrypted at rest by the application. We use provider data for the sign-in and import features you request, not advertising or AI training. Use of Google API data is subject to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>

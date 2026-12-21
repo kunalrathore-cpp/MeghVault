@@ -1,6 +1,6 @@
 .root { position: relative; min-width: 112px; }
 .root:focus-within { z-index: 20; }
-.trigger { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid #dae7fa; border-radius: 10px; background: var(--mv-control-surface); color: var(--mv-control-text); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; padding: 9px 12px; white-space: nowrap; transition: border-color 150ms, background 150ms; }
+.trigger { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid #dae7fa; border-radius: 10px; background: var(--mv-glass-surface); background-color: var(--mv-dialog-surface); box-shadow: var(--mv-glass-shadow); color: var(--mv-control-text); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; padding: 9px 12px; white-space: nowrap; transition: border-color 150ms, background 150ms; }
 .open { border-color: var(--mv-accent-border); background: #f8fbff; color: var(--mv-blue); }
 @media (hover: hover) {
 .trigger:hover { border-color: var(--mv-accent-border); background: #f8fbff; color: var(--mv-blue); } }
@@ -18,8 +18,10 @@
 @media (prefers-reduced-motion: reduce) { .trigger, .trigger svg { transition: none; } }
 
 :global(html[data-theme="dark"]) .trigger {
-  border-color: var(--mv-border);
-  background: var(--mv-field);
+  background: var(--mv-glass-surface);
+  background-color: var(--mv-dialog-surface);
+  border-color: var(--mv-glass-border);
+  box-shadow: var(--mv-glass-shadow);
   color: var(--mv-ink);
 }
 
@@ -39,10 +41,10 @@
 
 :global(html[data-theme="dark"]) .menu {
   border-color: var(--mv-glass-border);
-  background: var(--mv-glass-surface-raised);
+  background: var(--mv-dialog-surface);
   box-shadow: var(--mv-glass-shadow);
-  -webkit-backdrop-filter: var(--mv-glass-blur);
-  backdrop-filter: var(--mv-glass-blur);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 :global(html[data-theme="dark"]) .option {
@@ -72,3 +74,5 @@
   background: linear-gradient(135deg, var(--mv-accent-fill), var(--mv-accent-hover));
   color: var(--mv-accent-on);
 } }
+
+@media (pointer: coarse) { .option { min-height: 44px; } }

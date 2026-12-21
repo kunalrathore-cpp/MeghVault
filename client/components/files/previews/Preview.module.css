@@ -32,24 +32,18 @@
 .pageStage { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
 .pageStage > .frame { height: 100%; }
 .loadingOverlay { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--mv-dialog-surface); pointer-events: none; }
-.mediaStage { position: relative; display: grid; min-width: 0; min-height: 0; overflow: hidden; }
-.mediaStage[data-ready="false"] { min-height: 200px; min-width: min(320px, 100%); }
-.mediaContent { display: grid; min-width: 0; min-height: 0; place-items: center; overflow-anchor: none; }
+.mediaStage { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; }
+.mediaContent { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; place-items: center; overflow-anchor: none; }
 .mediaContent:focus-visible { outline: 2px solid var(--mv-accent); outline-offset: -2px; }
-.mediaContent img { display: block; width: auto; height: auto; max-width: min(1160px, calc(100vw - 80px)); max-height: calc(100dvh - 240px); object-fit: contain; border-radius: 10px; }
+.mediaContent img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: scale-down; border-radius: 10px; }
 .mediaContent video { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .mediaContent audio { width: 100%; }
-.imageToolbar { display: none; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) :is(.mediaStage, .mediaContent) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .mediaStage[data-ready="false"] { min-width: 0; min-height: 0; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .mediaStage[data-preview-media="image"] { grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .imageToolbar { display: flex; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .mediaContent img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: scale-down; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .mediaStage[data-image-fit="width"] .mediaContent { display: block; overflow: auto; overscroll-behavior: contain; }
-:global([role="dialog"]:is(:fullscreen, [data-preview-expanded="true"])) .mediaStage[data-image-fit="width"] img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center top; border-radius: 0; }
+.imageToolbar { display: flex; }
+.mediaStage[data-preview-media="image"] { grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+.mediaStage[data-image-fit="width"] .mediaContent { display: block; overflow: auto; overscroll-behavior: contain; }
+.mediaStage[data-image-fit="width"] .mediaContent img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center top; border-radius: 0; }
 .imageToolbar button[aria-pressed="true"], .pdfToolbar button[aria-pressed="true"] { background: var(--mv-accent-soft); border-color: var(--mv-accent); }
 .toolbar.imageToolbar button { min-height: 44px; }
 .pdfCanvas { display: block; margin: 12px auto; background: white; }
 .pdfScroll { overflow-anchor: none; scrollbar-gutter: stable; }
 @media (max-width: 600px) { .toolbar { gap: 6px; } .toolbar button, .toolbar input { min-height: 40px; } .toolbar input { width: 120px; } }
-@media (max-width: 600px) { .mediaContent img { max-width: calc(100vw - 48px); max-height: calc(100dvh - 200px); } }
